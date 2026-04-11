@@ -163,11 +163,6 @@ export default function Cart() {
 
                   <div className="d-flex justify-content-end desktop-end-summary">
                     <div className="inline-summary-box">
-                      <div className="d-flex justify-content-between">
-                        <span>ยอดสินค้าร้านนี้</span>
-                        <span>฿ {group.subtotal.toLocaleString()}</span>
-                      </div>
-                      <hr className="my-2" />
                       <div className="d-flex justify-content-between fw-bold">
                         <span>ยอดชำระร้านนี้</span>
                         <span>฿ {group.subtotal.toLocaleString()}</span>
