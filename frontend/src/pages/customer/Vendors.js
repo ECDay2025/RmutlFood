@@ -53,27 +53,38 @@ export default function Vendors() {
             </div>
           </Col>
         ) : (
-          vendors.map(v => (
-            <Col xs={12} sm={6} md={4} key={v.id}>
-              <Card className="h-100 rounded-4 shadow-sm border-0 transition-hover">
-                <Card.Body className="d-flex flex-column p-4">
-                  <div className="d-flex align-items-center mb-2">
-                    <div className="rounded-circle bg-success bg-opacity-10 p-2 me-3">
-                      <i className="bi bi-shop text-success"></i>
-                    </div>
-                    <div>
-                      <h6 className="fw-bold mb-0">{v.seller?.shopName || v.name}</h6>
-                    </div>
-                  </div>
-                  <div className="mb-4 flex-grow-1" />
-                  <Button as={Link} to={`/shop/vendor/${v.id}`}
-                          variant="success" className="w-100 rounded-pill shadow-sm">
-                    เข้าดูเมนู
-                  </Button>
-                </Card.Body>
-              </Card>
-            </Col>
-          ))
+          vendors.map((v, index) => {
+            // สลับไอคอนเล่นสีสันให้แต่ละร้านไม่ซ้ำกันมากไป หรือจะใช้ basket ก็ได้
+            const icons = ['bi-basket2', 'bi-cup-hot', 'bi-egg-fried', 'bi-bag-heart'];
+            const iconClass = icons[index % icons.length];
+
+            return (
+              <Col xs={12} sm={6} md={4} key={v.id}>
+                 <Card className="h-100 rounded-4 shadow-sm border-0 transition-hover">
+                   <Card.Body className="d-flex flex-column p-4">
+                     <div className="d-flex align-items-center mb-3">
+                       <div 
+                         className="rounded-circle bg-success border border-success border-opacity-25 bg-opacity-10 d-flex align-items-center justify-content-center me-3"
+                         style={{ width: '56px', height: '56px', flexShrink: 0 }}
+                       >
+                         <i className={`bi ${iconClass} text-success fs-4`}></i>
+                       </div>
+                       <div>
+                         <h5 className="fw-bold mb-1 text-truncate" style={{ maxWidth: '180px' }}>{v.seller?.shopName || v.name}</h5>
+                         <small className="text-muted"><i className="bi bi-check-circle-fill text-success me-1"></i>เปิดให้บริการ</small>
+                       </div>
+                     </div>
+                     <div className="mt-auto pt-2">
+                       <Button as={Link} to={`/shop/vendor/${v.id}`}
+                               variant="success" className="w-100 rounded-pill shadow-sm py-2 fw-bold">
+                         เข้าดูเมนู
+                       </Button>
+                     </div>
+                   </Card.Body>
+                 </Card>
+              </Col>
+            );
+          })
         )}
       </Row>
     </Container>
