@@ -1,3 +1,79 @@
+/* styles.css - Button Improvements */
+.btn {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  font-weight: 500 !important;
+}
+
+.btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1) !important;
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98) !important;
+}
+
+/* Specific colors improvements */
+.btn-success {
+  background-color: var(--bs-success) !important;
+  border-color: var(--bs-success) !important;
+}
+
+.btn-success:hover {
+  background-color: #16a34a !important; /* เขียวเข้มขึ้นเล็กน้อย */
+  border-color: #16a34a !important;
+}
+
+.btn-outline-success:hover {
+  background-color: var(--bs-success) !important;
+  color: white !important;
+}
+
+.btn-primary:hover {
+  background-color: #2563eb !important;
+  border-color: #2563eb !important;
+}
+
+.btn-danger:hover {
+  background-color: #dc2626 !important;
+  border-color: #dc2626 !important;
+}
+
+.btn-light:hover {
+  background-color: #f1f5f9 !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* Custom rounded-pill consistency */
+.rounded-pill {
+  padding-left: 1.5rem !important;
+  padding-right: 1.5rem !important;
+}
+
+/* Navbar Badge Improvements */
+.nav-badge {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px !important;
+  font-size: 0.65rem !important;
+  font-weight: 700 !important;
+  border-radius: 10px !important; /* Default for longer numbers */
+  vertical-align: middle;
+  transform: translateY(-1px);
+}
+
+/* Perfect circle for single digits or single characters */
+.nav-badge-circle {
+  width: 18px !important;
+  height: 18px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+}
+
+/* ... existing styles ... */
 :root {
   --bs-success: #22c55e;        /* เขียวหลัก */
   --bs-success-rgb: 34, 197, 94;

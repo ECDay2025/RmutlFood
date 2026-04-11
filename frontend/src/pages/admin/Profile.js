@@ -123,8 +123,8 @@ export default function AdminProfile() {
           )}
 
           <div className="d-flex align-items-center gap-3 mb-4">
-            <div className="bg-primary bg-opacity-10 p-3 rounded-4">
-              <i className="bi bi-shield-lock-fill h2 mb-0 text-primary"></i>
+            <div className="bg-success bg-opacity-10 p-3 rounded-4">
+              <i className="bi bi-shield-lock-fill h2 mb-0 text-success"></i>
             </div>
             <div>
               <h3 className="fw-bold mb-0">โปรไฟล์ผู้ดูแลระบบ</h3>
@@ -138,7 +138,7 @@ export default function AdminProfile() {
                 <Card.Header className="bg-transparent border-0 px-4 pt-4 pb-0">
                   <div className="d-flex justify-content-between align-items-center">
                     <h5 className="fw-bold mb-0">ข้อมูลบัญชี</h5>
-                    <Button variant="outline-primary" size="sm" className="rounded-pill px-3" onClick={openEdit}>
+                    <Button variant="outline-success" size="sm" className="rounded-pill px-3" onClick={openEdit}>
                       <i className="bi bi-pencil me-1"></i> แก้ไข
                     </Button>
                   </div>
@@ -156,7 +156,7 @@ export default function AdminProfile() {
                     <ListGroup.Item className="px-0 py-3 border-0">
                       <Row>
                         <Col sm={4} className="text-muted">อีเมล (บัญชีหลัก)</Col>
-                        <Col sm={8} className="fw-semibold text-primary">{data.email}</Col>
+                        <Col sm={8} className="fw-semibold text-success">{data.email}</Col>
                       </Row>
                     </ListGroup.Item>
                     <ListGroup.Item className="px-0 py-3 border-0">
@@ -171,7 +171,7 @@ export default function AdminProfile() {
                       <Row>
                         <Col sm={4} className="text-muted">บทบาทระบบ</Col>
                         <Col sm={8}>
-                          <Badge bg="primary" className="rounded-pill fw-normal px-3">
+                          <Badge bg="success" className="rounded-pill fw-normal px-3">
                             Administrator
                           </Badge>
                         </Col>

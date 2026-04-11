@@ -154,7 +154,7 @@ export default function AppNavbar({ authed, role, onLogout }) {
                 <Nav.Link as={NavLink} to="/shop/cart" className="position-relative" onClick={handleClose}>
                   ตะกร้า{" "}
                   {count > 0 && (
-                    <Badge bg="success" pill className="align-middle ms-1">
+                    <Badge bg="success" className={`nav-badge ms-1 ${count < 10 ? 'nav-badge-circle' : ''}`}>
                       {count}
                     </Badge>
                   )}
@@ -171,7 +171,7 @@ export default function AppNavbar({ authed, role, onLogout }) {
                 <Nav.Link as={NavLink} to="/customer/notifications" className="position-relative" onClick={handleClose}>
                   แจ้งเตือน{" "}
                   {unreadNotifications > 0 && (
-                    <Badge bg="danger" pill className="align-middle ms-1">
+                    <Badge bg="danger" className={`nav-badge ms-1 ${unreadNotifications < 10 ? 'nav-badge-circle' : ''}`}>
                       {unreadNotifications}
                     </Badge>
                   )}
@@ -180,7 +180,7 @@ export default function AppNavbar({ authed, role, onLogout }) {
                 <Nav.Link as={NavLink} to="/customer/profile" onClick={handleClose}>
                   โปรไฟล์{" "}
                   {hasIncompleteProfile && (
-                    <Badge bg="warning" text="dark" pill className="align-middle ms-1">
+                    <Badge bg="warning" text="dark" className="nav-badge nav-badge-circle ms-1">
                       !
                     </Badge>
                   )}
@@ -251,7 +251,7 @@ export default function AppNavbar({ authed, role, onLogout }) {
                 <Nav.Link as={NavLink} to="/vendor/notifications" onClick={handleClose}>
                   การแจ้งเตือน{" "}
                   {unreadVendorNotifications > 0 && (
-                    <Badge bg="danger" pill className="align-middle ms-1">
+                    <Badge bg="danger" className={`nav-badge ms-1 ${unreadVendorNotifications < 10 ? 'nav-badge-circle' : ''}`}>
                       {unreadVendorNotifications}
                     </Badge>
                   )}
@@ -260,7 +260,7 @@ export default function AppNavbar({ authed, role, onLogout }) {
                 <Nav.Link as={NavLink} to="/vendor/profile" onClick={handleClose}>
                   โปรไฟล์{" "}
                   {hasIncompleteProfile && (
-                    <Badge bg="warning" text="dark" pill className="align-middle ms-1">
+                    <Badge bg="warning" text="dark" className="nav-badge nav-badge-circle ms-1">
                       !
                     </Badge>
                   )}
@@ -303,7 +303,7 @@ export default function AppNavbar({ authed, role, onLogout }) {
                 <Nav.Link as={NavLink} to="/admin/profile" onClick={handleClose}>
                   โปรไฟล์{" "}
                   {hasIncompleteProfile && (
-                    <Badge bg="warning" text="dark" pill className="align-middle ms-1">
+                    <Badge bg="warning" text="dark" className="nav-badge nav-badge-circle ms-1">
                       !
                     </Badge>
                   )}

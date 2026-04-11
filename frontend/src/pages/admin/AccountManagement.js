@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Modal, Button, Form, Dropdown } from "react-bootstrap";
+import { Modal, Button, Form, Dropdown, Badge } from "react-bootstrap";
 import api from "../../services/api";
 
 export default function AccountManagement() {
@@ -165,8 +165,8 @@ export default function AccountManagement() {
       {/* Standard Header */}
       <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4">
         <div className="d-flex align-items-center gap-3 mb-3 mb-md-0">
-          <div className="bg-primary bg-opacity-10 p-3 rounded-4">
-            <i className="bi bi-person-gear h2 mb-0 text-primary"></i>
+          <div className="bg-success bg-opacity-10 p-3 rounded-4">
+            <i className="bi bi-person-gear h2 mb-0 text-success"></i>
           </div>
           <div>
             <h3 className="fw-bold mb-0">จัดการบัญชีผู้ใช้</h3>
@@ -174,7 +174,7 @@ export default function AccountManagement() {
           </div>
         </div>
         <Button 
-          variant="primary" 
+          variant="success" 
           className="rounded-pill px-4 py-2 shadow-sm fw-bold d-flex align-items-center transition-all btn-hover-grow border-0" 
           onClick={() => handleOpenModal()}
         >
@@ -182,7 +182,7 @@ export default function AccountManagement() {
         </Button>
       </div>
 
-      <div className="card border-0 shadow-lg rounded-4 overflow-hidden">
+      <div className="card border-0 shadow-sm rounded-4 overflow-hidden">
         {/* Filter and Search Bar */}
         <div className="card-header bg-white border-bottom pt-4 px-4 pb-4">
           <div className="row g-3">
@@ -196,7 +196,7 @@ export default function AccountManagement() {
                 ].map(tab => (
                   <button 
                     key={tab.id}
-                    className={`btn rounded-pill px-4 py-2 fw-semibold transition-all ${activeTab === tab.id ? "btn-success shadow" : "btn-light text-muted border"}`}
+                    className={`btn rounded-pill px-4 py-2 fw-semibold transition-all ${activeTab === tab.id ? "btn-success shadow-sm" : "btn-light text-muted border"}`}
                     onClick={() => { setActiveTab(tab.id); setCurrentPage(1); }}
                   >
                     <i className={`bi ${tab.icon} me-2`}></i>{tab.label}
@@ -216,16 +216,6 @@ export default function AccountManagement() {
                     onChange={(e) => { setSearchTerm(e.target.value); setCurrentPage(1); }}
                   />
                 </div>
-                <select 
-                  className="form-select rounded-pill shadow-sm bg-white border fw-semibold text-center" 
-                  style={{ width: "110px", cursor: "pointer" }}
-                  value={itemsPerPage}
-                  onChange={(e) => { setItemsPerPage(Number(e.target.value)); setCurrentPage(1); }}
-                >
-                  <option value={10}>10 / หน้า</option>
-                  <option value={20}>20 / หน้า</option>
-                  <option value={50}>50 / หน้า</option>
-                </select>
               </div>
             </div>
           </div>
@@ -234,90 +224,66 @@ export default function AccountManagement() {
         {/* User Table */}
         <div className="card-body p-0">
           <div className="table-responsive">
-            <table className="table table-hover align-middle mb-0 border-0">
+            <table className="table table-hover align-middle mb-0">
               <thead className="bg-light text-muted small text-uppercase">
                 <tr>
-                  <th className="ps-4 py-3 border-0" style={{ width: "35%", cursor: "pointer" }} onClick={() => requestSort("name")}>
-                    ข้อมูลผู้ใช้ {sortConfig.key === "name" && <i className={`bi bi-caret-${sortConfig.direction === "asc" ? "up" : "down"}-fill ms-1 text-success`}></i>}
-                  </th>
-                  <th className="py-3 border-0" style={{ width: "25%", cursor: "pointer" }} onClick={() => requestSort("email")}>
-                    อีเมล {sortConfig.key === "email" && <i className={`bi bi-caret-${sortConfig.direction === "asc" ? "up" : "down"}-fill ms-1 text-success`}></i>}
-                  </th>
-                  <th className="py-3 border-0" style={{ width: "15%", cursor: "pointer" }} onClick={() => requestSort("role")}>
-                    บทบาท {sortConfig.key === "role" && <i className={`bi bi-caret-${sortConfig.direction === "asc" ? "up" : "down"}-fill ms-1 text-success`}></i>}
-                  </th>
-                  <th className="py-3 border-0" style={{ width: "15%" }}>สถานะ</th>
-                  <th className="pe-4 py-3 border-0 text-end" style={{ width: "10%" }}>จัดการ</th>
+                  <th className="ps-4 py-3 border-0">ข้อมูลผู้ใช้งาน</th>
+                  <th className="py-3 border-0">อีเมลการติดต่อ</th>
+                  <th className="py-3 border-0 text-center">บทบาท</th>
+                  <th className="py-3 border-0 text-center">สถานะ</th>
+                  <th className="pe-4 py-3 border-0 text-end">จัดการ</th>
                 </tr>
               </thead>
               <tbody className="border-top-0">
                 {currentItems.length > 0 ? currentItems.map((user) => {
                   const displayName = user.seller?.shopName || user.name || "Unknown";
-                  const roleColors = {
-                    admin: { bg: "bg-danger-subtle", text: "text-danger", icon: "bi-shield-fill-check" },
-                    vendor: { bg: "bg-warning-subtle", text: "text-warning-emphasis", icon: "bi-shop" },
-                    seller: { bg: "bg-warning-subtle", text: "text-warning-emphasis", icon: "bi-shop" },
-                    customer: { bg: "bg-primary-subtle", text: "text-primary", icon: "bi-person-fill" }
-                  };
-                  const roleTheme = roleColors[user.role] || roleColors.customer;
+                  const roleTheme = {
+                    admin: "bg-danger bg-opacity-10 text-danger",
+                    vendor: "bg-warning bg-opacity-10 text-warning-emphasis",
+                    seller: "bg-warning bg-opacity-10 text-warning-emphasis",
+                    customer: "bg-primary bg-opacity-10 text-primary"
+                  }[user.role] || "bg-secondary bg-opacity-10 text-secondary";
+                  
                   const isBlocked = user.status === "blocked";
 
                   return (
-                    <tr key={user.id} className={`${isBlocked ? "opacity-50 bg-light" : ""} transition-all`} style={{ transition: "background-color 0.2s ease" }}>
+                    <tr key={user.id} className={isBlocked ? "bg-light bg-opacity-50" : ""}>
                       <td className="ps-4 py-3">
                         <div className="d-flex align-items-center">
+                          <div className="bg-light rounded-circle p-2 me-3 d-flex align-items-center justify-content-center" style={{ width: "40px", height: "40px" }}>
+                            <i className={`bi ${user.role === 'admin' ? 'bi-shield-fill' : user.role === 'vendor' ? 'bi-shop' : 'bi-person-fill'} text-muted`}></i>
+                          </div>
                           <div>
-                            <div className={`fw-bold mb-0 ${isBlocked ? "text-decoration-line-through text-muted" : "text-dark"}`}>{displayName}</div>
-                            {user.name && user.seller?.shopName && (
-                              <small className="text-muted d-flex align-items-center">
-                                <i className="bi bi-person me-1"></i> {user.name}
-                              </small>
-                            )}
+                            <div className={`fw-bold mb-0 ${isBlocked ? "text-muted text-decoration-line-through" : "text-dark"}`}>{displayName}</div>
+                            {user.name && user.seller?.shopName && <small className="text-muted">{user.name}</small>}
                           </div>
                         </div>
                       </td>
-                      <td className="py-3">
-                        <div className="text-muted"><i className="bi bi-envelope-at me-2 text-secondary"></i>{user.email}</div>
+                      <td className="py-3 text-muted small">{user.email}</td>
+                      <td className="py-3 text-center">
+                        <Badge bg="" className={`rounded-pill px-3 py-2 fw-normal ${roleTheme}`}>
+                          {user.role.toUpperCase()}
+                        </Badge>
                       </td>
-                      <td className="py-3">
-                        <span className={`badge rounded-pill px-3 py-2 ${roleTheme.bg} ${roleTheme.text} fw-semibold`}>
-                          <i className={`bi ${roleTheme.icon} me-1`}></i> {user.role.toUpperCase()}
-                        </span>
-                      </td>
-                      <td className="py-3">
-                        <span className={`badge rounded-pill px-3 py-2 ${isBlocked ? "bg-secondary" : "bg-success"} fw-semibold`}>
-                          {isBlocked ? <><i className="bi bi-lock-fill me-1"></i> ปิดใช้งาน</> : <><i className="bi bi-check-circle-fill me-1"></i> ปกติ</>}
-                        </span>
+                      <td className="py-3 text-center">
+                        <Badge bg={isBlocked ? "secondary" : "success"} className="rounded-pill px-3 py-2 fw-normal">
+                          {isBlocked ? "ระงับการใช้งาน" : "ปกติ"}
+                        </Badge>
                       </td>
                       <td className="pe-4 py-3 text-end">
                         <Dropdown align="end">
-                          <Dropdown.Toggle 
-                            variant="light" 
-                            size="sm" 
-                            className="rounded-circle btn-icon shadow-sm border-0 bg-white"
-                            style={{ width: "35px", height: "35px", padding: 0 }}
-                          >
-                            <i className="bi bi-three-dots-vertical text-muted"></i>
+                          <Dropdown.Toggle variant="light" size="sm" className="rounded-pill border shadow-sm">
+                            <i className="bi bi-three-dots"></i>
                           </Dropdown.Toggle>
-
-                          <Dropdown.Menu className="border-0 shadow-lg rounded-3 mt-2 p-2" style={{ minWidth: "200px" }}>
-                            <div className="text-muted small px-3 py-1 text-uppercase fw-bold mb-1">Actions</div>
-                            <Dropdown.Item onClick={() => handleOpenModal(user)} className="rounded text-primary mb-1 fw-semibold">
-                              <i className="bi bi-pencil-square me-2"></i> แก้ไขข้อมูล
+                          <Dropdown.Menu className="border-0 shadow rounded-3">
+                            <Dropdown.Item onClick={() => handleOpenModal(user)}><i className="bi bi-pencil me-2"></i> แก้ไข</Dropdown.Item>
+                            <Dropdown.Item onClick={() => toggleStatus(user.id, user.status)} className={isBlocked ? "text-success" : "text-warning"}>
+                              <i className={`bi ${isBlocked ? 'bi-check-circle' : 'bi-slash-circle'} me-2`}></i>
+                              {isBlocked ? "เปิดใช้งาน" : "ระงับการใช้งาน"}
                             </Dropdown.Item>
-                            
-                            <Dropdown.Item onClick={() => toggleStatus(user.id, user.status)} className={`rounded fw-semibold mb-1 ${user.status === "active" ? "text-warning" : "text-success"}`}>
-                              {user.status === "active" ? (
-                                <><i className="bi bi-shield-lock-fill me-2"></i> ระงับการใช้งาน</>
-                              ) : (
-                                <><i className="bi bi-shield-check me-2"></i> เปิดการใช้งาน</>
-                              )}
-                            </Dropdown.Item>
-                            
-                            <Dropdown.Divider className="my-1" />
-                            
-                            <Dropdown.Item onClick={() => handleDelete(user.id)} className="rounded text-danger fw-semibold bg-danger-subtle-hover">
-                              <i className="bi bi-trash3-fill me-2"></i> ลบบัญชีผู้ใช้นี้
+                            <Dropdown.Divider />
+                            <Dropdown.Item onClick={() => handleDelete(user.id)} className="text-danger">
+                              <i className="bi bi-trash me-2"></i> ลบบัญชี
                             </Dropdown.Item>
                           </Dropdown.Menu>
                         </Dropdown>
@@ -325,15 +291,7 @@ export default function AccountManagement() {
                     </tr>
                   );
                 }) : (
-                  <tr>
-                    <td colSpan="5" className="text-center py-5">
-                      <div className="text-muted d-flex flex-column align-items-center">
-                        <i className="bi bi-inbox fs-1 mb-2 text-light-subtle"></i>
-                        <h5>ไม่พบข้อมูลผู้ใช้</h5>
-                        <p className="small">ลองเปลี่ยนคำค้นหาหรือตัวกรองบทบาท</p>
-                      </div>
-                    </td>
-                  </tr>
+                  <tr><td colSpan="5" className="text-center py-5 text-muted">ไม่พบข้อมูลผู้ใช้งาน</td></tr>
                 )}
               </tbody>
             </table>

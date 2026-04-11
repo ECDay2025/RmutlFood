@@ -18,8 +18,8 @@ export default function Vendors() {
   return (
     <div className="container py-4">
       <div className="d-flex align-items-center gap-3 mb-4">
-        <div className="bg-primary bg-opacity-10 p-3 rounded-4">
-          <i className="bi bi-shop-window h2 mb-0 text-primary"></i>
+        <div className="bg-success bg-opacity-10 p-3 rounded-4">
+          <i className="bi bi-shop-window h2 mb-0 text-success"></i>
         </div>
         <div>
           <h3 className="fw-bold mb-0">จัดการร้านค้า</h3>

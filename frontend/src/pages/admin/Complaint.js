@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Container, Card, Table, Badge, Button, Spinner } from "react-bootstrap";
 import api from "../../services/api";
 
 export default function Complaints() {
@@ -53,8 +54,8 @@ export default function Complaints() {
     <div className="container py-4 bg-light min-vh-100" style={{ fontFamily: "'Inter', 'Prompt', sans-serif" }}>
       {/* Standard Header */}
       <div className="d-flex align-items-center gap-3 mb-4">
-        <div className="bg-primary bg-opacity-10 p-3 rounded-4">
-          <i className="bi bi-exclamation-octagon-fill h2 mb-0 text-primary"></i>
+        <div className="bg-success bg-opacity-10 p-3 rounded-4">
+          <i className="bi bi-exclamation-octagon-fill h2 mb-0 text-success"></i>
         </div>
         <div>
           <h3 className="fw-bold mb-0">จัดการข้อร้องเรียน</h3>
@@ -62,71 +63,75 @@ export default function Complaints() {
         </div>
       </div>
 
-      <div className="card border-0 shadow-lg rounded-4 overflow-hidden">
+      <div className="card border-0 shadow-sm rounded-4 overflow-hidden">
         <div className="card-body p-0">
           {complaints.length === 0 ? (
-            <div className="text-center py-5">
-              <i className="bi bi-inbox fs-1 mb-2 text-light-subtle d-block"></i>
-              <h5 className="text-muted">ไม่พบรายการข้อร้องเรียน</h5>
-              <p className="small text-muted">ระบบทำงานได้ปกติ ไม่มีปัญหาที่รอการแก้ไข</p>
+            <div className="text-center py-5 text-muted">
+              <i className="bi bi-chat-square-dots fs-1 mb-3 d-block opacity-25"></i>
+              <h5 className="fw-bold">ไม่พบรายการข้อร้องเรียน</h5>
+              <p className="small mb-0">ระบบทำงานปกติ ไม่มีปัญหาที่รอการแก้ไขในขณะนี้</p>
             </div>
           ) : (
             <div className="table-responsive">
-              <table className="table table-hover align-middle mb-0 border-0">
+              <table className="table table-hover align-middle mb-0">
                 <thead className="bg-light text-muted small text-uppercase">
                   <tr>
-                    <th className="ps-4 py-3 border-0" style={{ width: "20%" }}>ผู้ส่ง</th>
-                    <th className="py-3 border-0" style={{ width: "20%" }}>หัวข้อ</th>
-                    <th className="py-3 border-0" style={{ width: "25%" }}>รายละเอียด</th>
-                    <th className="py-3 border-0 text-center" style={{ width: "15%" }}>ออเดอร์</th>
-                    <th className="py-3 border-0" style={{ width: "10%" }}>สถานะ</th>
-                    <th className="pe-4 py-3 border-0 text-end" style={{ width: "10%" }}>การจัดการ</th>
+                    <th className="ps-4 py-3 border-0">ผู้แจ้งเรื่อง</th>
+                    <th className="py-3 border-0">หัวข้อปัญหา</th>
+                    <th className="py-3 border-0">รายละเอียด</th>
+                    <th className="py-3 border-0 text-center">ออเดอร์</th>
+                    <th className="py-3 border-0 text-center">สถานะ</th>
+                    <th className="pe-4 py-3 border-0 text-end">จัดการ</th>
                   </tr>
                 </thead>
                 <tbody className="border-top-0">
                   {complaints.map((item) => {
                     const isResolved = item.status === "resolved";
                     return (
-                      <tr key={item.id} className={`${isResolved ? "opacity-75 bg-light" : ""} transition-all`} style={{ transition: "background-color 0.2s ease" }}>
+                      <tr key={item.id} className={isResolved ? "bg-light bg-opacity-50" : ""}>
                         <td className="ps-4 py-3">
-                          <div className="fw-bold text-dark d-flex align-items-center">
-                            <i className="bi bi-person-circle fs-4 text-secondary me-2"></i>
-                            <span className="text-truncate" style={{ maxWidth: "150px" }}>{item.from}</span>
-                          </div>
+                          <div className="fw-bold text-dark mb-0">{item.from}</div>
+                          <small className="text-muted">{item.userEmail || "ไม่ระบุอีเมล"}</small>
                         </td>
                         <td className="py-3 fw-semibold text-dark">
                           {item.topic}
                         </td>
-                        <td className="py-3 text-muted small" style={{ maxWidth: "200px" }}>
-                          <div className="text-truncate">{item.detail}</div>
+                        <td className="py-3">
+                          <div className="text-muted small text-truncate" style={{ maxWidth: "200px" }} title={item.detail}>
+                            {item.detail}
+                          </div>
                         </td>
                         <td className="py-3 text-center">
                           {item.orderId ? (
-                            <button 
-                              className="btn btn-sm btn-outline-primary rounded-pill px-3 shadow-sm fw-semibold transition-all btn-hover-grow bg-white"
-                              onClick={() => handleViewOrder(item.orderId)}
-                            >
-                              <i className="bi bi-receipt me-1"></i> รายละเอียด
-                            </button>
+                            <Badge bg="light" text="dark" className="border fw-normal px-2 py-1">
+                              #{item.orderId.slice(-6).toUpperCase()}
+                            </Badge>
                           ) : (
-                            <span className="text-muted small bg-light px-3 py-1 rounded-pill"><i className="bi bi-dash"></i> ไม่ระบุ</span>
+                            <span className="text-muted small">-</span>
                           )}
                         </td>
-                        <td className="py-3">
-                          <span className={`badge rounded-pill px-3 py-2 fw-semibold ${isResolved ? "bg-success" : "bg-warning-subtle text-warning-emphasis"}`}>
-                            {isResolved ? <><i className="bi bi-check-circle-fill me-1"></i> แก้ไขแล้ว</> : <><i className="bi bi-hourglass-split me-1"></i> รอดำเนินการ</>}
-                          </span>
+                        <td className="py-3 text-center">
+                          <Badge 
+                            bg="" 
+                            className={`rounded-pill px-3 py-2 fw-normal ${
+                              isResolved ? "bg-success bg-opacity-10 text-success" : "bg-warning bg-opacity-10 text-warning-emphasis"
+                            }`}
+                          >
+                            {isResolved ? "แก้ไขแล้ว" : "รอดำเนินการ"}
+                          </Badge>
                         </td>
                         <td className="pe-4 py-3 text-end">
                           {!isResolved ? (
-                            <button
-                              className="btn btn-sm text-success bg-success-subtle rounded-pill px-3 fw-bold shadow-sm transition-all btn-hover-grow border border-success border-opacity-25"
+                            <Button
+                              variant="success"
+                              size="sm"
+                              className="rounded-pill px-3 shadow-sm fw-bold border-0"
                               onClick={() => updateStatus(item.id, "resolved")}
                             >
-                              <i className="bi bi-check2-all me-1"></i> ปิดเรื่อง
-                            </button>
+                              ปิดเรื่อง
+                            </Button>
                           ) : (
-                            <span className="text-muted small fw-semibold"><i className="bi bi-check me-1"></i>เรียบร้อย</span>
+                            <i className="bi bi-check-circle-fill text-success fs-5"></i>
                           )}
                         </td>
                       </tr>

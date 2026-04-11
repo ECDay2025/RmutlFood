@@ -123,11 +123,6 @@ export default function VendorNotifications() {
 
                 <div className="bg-light p-3 rounded-4 mt-2">
                   <div className="text-dark">{n.message}</div>
-                  {n.orderId && (
-                    <div className="mt-2 small text-muted">
-                      <strong>หมายเลขออเดอร์:</strong> #{String(n.orderId).toUpperCase()}
-                    </div>
-                  )}
                 </div>
               </Card.Body>
             </Card>
