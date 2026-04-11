@@ -1,6 +1,6 @@
 import { useParams } from "react-router-dom";
 import { useState, useEffect } from "react";
-import { Container, Row, Col, Card, Button, Form, Spinner, Alert, Modal } from "react-bootstrap";
+import { Container, Row, Col, Card, Button, Form, Spinner, Alert, Modal, InputGroup } from "react-bootstrap";
 import api from "../../services/api";
 import { useCart } from "../../context/CartContext";
 
@@ -89,6 +89,7 @@ export default function VendorMenu() {
   const confirmAddToCart = () => {
     if (!pendingItem) return;
     addToCart(pendingItem);
+    update(pendingItem.id, { qty: 1 });
     setPendingItem(null);
   };
 
@@ -160,16 +161,29 @@ export default function VendorMenu() {
                     )}
 
                     {/* จำนวน */}
-                    <Form.Group className="mb-3">
-                      <Form.Label className="small text-muted">จำนวนที่ต้องการ</Form.Label>
-                      <Form.Control
-                        type="number"
-                        min={1}
-                        className="rounded-3 border-light bg-light"
-                        value={sel.qty}
-                        onChange={(e)=>update(it.id, { qty: Math.max(1, Number(e.target.value)||1) })}
-                      />
-                    </Form.Group>
+                    <div className="mb-3">
+                      <div className="small text-muted mb-2">จำนวนที่ต้องการ</div>
+                      <InputGroup className="flex-nowrap">
+                        <Button
+                          variant="outline-secondary"
+                          onClick={() => update(it.id, { qty: Math.max(1, sel.qty - 1) })}
+                        >
+                          –
+                        </Button>
+                        <Form.Control
+                          className="text-center border-secondary border-opacity-25"
+                          value={sel.qty}
+                          onChange={(e) => update(it.id, { qty: Math.max(1, Number(e.target.value) || 1) })}
+                          inputMode="numeric"
+                        />
+                        <Button
+                          variant="outline-secondary"
+                          onClick={() => update(it.id, { qty: sel.qty + 1 })}
+                        >
+                          +
+                        </Button>
+                      </InputGroup>
+                    </div>
 
                     {/* ราคาแสดงผลหลังเลือก */}
                     <div className="d-flex justify-content-between align-items-center mb-4">
