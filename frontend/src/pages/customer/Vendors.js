@@ -50,6 +50,8 @@ export default function Vendors() {
             <div className="text-center py-5 bg-light rounded-4">
               <i className="bi bi-shop h1 text-muted"></i>
               <p className="mt-2 text-muted">ยังไม่มีร้านอาหารในระบบขณะนี้</p>
+            </div>
+          </Col>
         ) : (
           vendors.map(v => (
             <Col xs={12} sm={6} md={4} key={v.id}>
