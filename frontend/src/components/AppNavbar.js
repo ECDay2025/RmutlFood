@@ -124,6 +124,9 @@ export default function AppNavbar({ authed, role, onLogout }) {
     return () => window.removeEventListener("profile-updated", handleProfileUpdated);
   }, [authed, email, role, location.pathname]);
 
+  const [expanded, setExpanded] = useState(false);
+  const handleClose = () => setExpanded(false);
+
   return (
     <Navbar
       bg="white"
@@ -131,10 +134,11 @@ export default function AppNavbar({ authed, role, onLogout }) {
       expand="md"
       sticky="top"
       className="border-bottom shadow-sm"
-      collapseOnSelect
+      expanded={expanded}
+      onToggle={setExpanded}
     >
       <Container>
-        <Navbar.Brand as={Link} to={brandHome} className="fw-bold text-success">
+        <Navbar.Brand as={Link} to={brandHome} className="fw-bold text-success" onClick={handleClose}>
           RMUTL Foods
         </Navbar.Brand>
 
@@ -143,11 +147,11 @@ export default function AppNavbar({ authed, role, onLogout }) {
           <Nav className="ms-auto align-items-md-center">
             {isCustomer && (
               <>
-                <Nav.Link as={NavLink} to="/shop/vendors">
+                <Nav.Link as={NavLink} to="/shop/vendors" onClick={handleClose}>
                   ร้านค้า
                 </Nav.Link>
 
-                <Nav.Link as={NavLink} to="/shop/cart" className="position-relative">
+                <Nav.Link as={NavLink} to="/shop/cart" className="position-relative" onClick={handleClose}>
                   ตะกร้า{" "}
                   {count > 0 && (
                     <Badge bg="success" pill className="align-middle ms-1">
@@ -156,15 +160,15 @@ export default function AppNavbar({ authed, role, onLogout }) {
                   )}
                 </Nav.Link>
 
-                <Nav.Link as={NavLink} to="/shop/orders">
+                <Nav.Link as={NavLink} to="/shop/orders" onClick={handleClose}>
                   คำสั่งซื้อ
                 </Nav.Link>
 
-                <Nav.Link as={NavLink} to="/customer/complaint">
+                <Nav.Link as={NavLink} to="/customer/complaint" onClick={handleClose}>
                   ร้องเรียน
                 </Nav.Link>
 
-                <Nav.Link as={NavLink} to="/customer/notifications" className="position-relative">
+                <Nav.Link as={NavLink} to="/customer/notifications" className="position-relative" onClick={handleClose}>
                   แจ้งเตือน{" "}
                   {unreadNotifications > 0 && (
                     <Badge bg="danger" pill className="align-middle ms-1">
@@ -173,7 +177,7 @@ export default function AppNavbar({ authed, role, onLogout }) {
                   )}
                 </Nav.Link>
 
-                <Nav.Link as={NavLink} to="/customer/profile">
+                <Nav.Link as={NavLink} to="/customer/profile" onClick={handleClose}>
                   โปรไฟล์{" "}
                   {hasIncompleteProfile && (
                     <Badge bg="warning" text="dark" pill className="align-middle ms-1">
@@ -186,11 +190,11 @@ export default function AppNavbar({ authed, role, onLogout }) {
                   {email}
                 </span>
 
-                <Nav.Link className="ms-md-2">
+                <Nav.Link className="ms-md-2" onClick={handleClose}>
                   <Button
                     variant="custom-danger"
                     className="rounded-pill fw-bold px-4"
-                    onClick={onLogout}
+                    onClick={() => { handleClose(); onLogout(); }}
                   >
                     ออกจากระบบ
                   </Button>
@@ -200,11 +204,11 @@ export default function AppNavbar({ authed, role, onLogout }) {
 
             {isGuest && (
               <>
-                <Nav.Link as={NavLink} to="/login">
+                <Nav.Link as={NavLink} to="/login" onClick={handleClose}>
                   เข้าสู่ระบบ
                 </Nav.Link>
 
-                <Nav.Link as={NavLink} to="/register" className="ms-md-2">
+                <Nav.Link as={NavLink} to="/register" className="ms-md-2" onClick={handleClose}>
                   <Button variant="outline-success" className="px-3">
                     สมัครสมาชิก
                   </Button>
@@ -212,11 +216,11 @@ export default function AppNavbar({ authed, role, onLogout }) {
 
                 <span className="d-none d-md-inline px-2 text-muted">|</span>
 
-                <Nav.Link as={NavLink} to="/vendor/login" className="text-muted">
+                <Nav.Link as={NavLink} to="/vendor/login" className="text-muted" onClick={handleClose}>
                   สำหรับร้านค้า
                 </Nav.Link>
 
-                <Nav.Link as={NavLink} to="/admin/login" className="text-muted">
+                <Nav.Link as={NavLink} to="/admin/login" className="text-muted" onClick={handleClose}>
                   สำหรับแอดมิน
                 </Nav.Link>
               </>
@@ -224,23 +228,23 @@ export default function AppNavbar({ authed, role, onLogout }) {
 
             {isVendor && (
               <>
-                <Nav.Link as={NavLink} to="/vendor/reports">
+                <Nav.Link as={NavLink} to="/vendor/reports" onClick={handleClose}>
                   รายงานและสถิติ
                 </Nav.Link>
 
-                <Nav.Link as={NavLink} to="/vendor/orders">
+                <Nav.Link as={NavLink} to="/vendor/orders" onClick={handleClose}>
                   รายการสั่งซื้อ
                 </Nav.Link>
 
-                <Nav.Link as={NavLink} to="/vendor/menu">
+                <Nav.Link as={NavLink} to="/vendor/menu" onClick={handleClose}>
                   เมนู
                 </Nav.Link>
 
-                <Nav.Link as={NavLink} to="/vendor/complaint">
+                <Nav.Link as={NavLink} to="/vendor/complaint" onClick={handleClose}>
                   ร้องเรียน
                 </Nav.Link>
 
-                <Nav.Link as={NavLink} to="/vendor/notifications">
+                <Nav.Link as={NavLink} to="/vendor/notifications" onClick={handleClose}>
                   การแจ้งเตือน{" "}
                   {unreadVendorNotifications > 0 && (
                     <Badge bg="danger" pill className="align-middle ms-1">
@@ -249,7 +253,7 @@ export default function AppNavbar({ authed, role, onLogout }) {
                   )}
                 </Nav.Link>
 
-                <Nav.Link as={NavLink} to="/vendor/profile">
+                <Nav.Link as={NavLink} to="/vendor/profile" onClick={handleClose}>
                   โปรไฟล์{" "}
                   {hasIncompleteProfile && (
                     <Badge bg="warning" text="dark" pill className="align-middle ms-1">
@@ -262,11 +266,11 @@ export default function AppNavbar({ authed, role, onLogout }) {
                   {email}
                 </span>
 
-                <Nav.Link className="ms-md-2">
+                <Nav.Link className="ms-md-2" onClick={handleClose}>
                   <Button
                     variant="custom-danger"
                     className="rounded-pill fw-bold px-4"
-                    onClick={onLogout}
+                    onClick={() => { handleClose(); onLogout(); }}
                   >
                     ออกจากระบบ
                   </Button>
@@ -276,23 +280,23 @@ export default function AppNavbar({ authed, role, onLogout }) {
 
             {isAdmin && (
               <>
-                <Nav.Link as={NavLink} to="/admin/dashboard">
+                <Nav.Link as={NavLink} to="/admin/dashboard" onClick={handleClose}>
                   ภาพรวมระบบ
                 </Nav.Link>
                 
-                <Nav.Link as={NavLink} to="/admin/accounts">
+                <Nav.Link as={NavLink} to="/admin/accounts" onClick={handleClose}>
                   จัดการบัญชีผู้ใช้
                 </Nav.Link>
 
-                <Nav.Link as={NavLink} to="/admin/payments">
+                <Nav.Link as={NavLink} to="/admin/payments" onClick={handleClose}>
                   การชำระเงิน
                 </Nav.Link>
 
-                <Nav.Link as={NavLink} to="/admin/complaints">
+                <Nav.Link as={NavLink} to="/admin/complaints" onClick={handleClose}>
                   ข้อร้องเรียน
                 </Nav.Link>
 
-                <Nav.Link as={NavLink} to="/admin/profile">
+                <Nav.Link as={NavLink} to="/admin/profile" onClick={handleClose}>
                   โปรไฟล์{" "}
                   {hasIncompleteProfile && (
                     <Badge bg="warning" text="dark" pill className="align-middle ms-1">
@@ -305,11 +309,11 @@ export default function AppNavbar({ authed, role, onLogout }) {
                   {email}
                 </span>
 
-                <Nav.Link className="ms-md-2">
+                <Nav.Link className="ms-md-2" onClick={handleClose}>
                   <Button
                     variant="custom-danger"
                     className="rounded-pill fw-bold px-4"
-                    onClick={onLogout}
+                    onClick={() => { handleClose(); onLogout(); }}
                   >
                     ออกจากระบบ
                   </Button>
