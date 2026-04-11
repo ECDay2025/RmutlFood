@@ -208,10 +208,6 @@ export default function Checkout() {
                   <span className="text-muted">ยอดรวมสินค้า</span>
                   <span>฿{subtotal.toLocaleString()}</span>
                 </div>
-                <div className="d-flex justify-content-between mb-2">
-                  <span className="text-muted">ค่าบริการ/ภาษี</span>
-                  <span>฿0</span>
-                </div>
                 <hr className="my-3" />
                 <div className="d-flex justify-content-between fw-bold h4 mb-0 text-success">
                   <span>ยอดที่ต้องชำระ</span>
@@ -228,12 +224,6 @@ export default function Checkout() {
                     <i className="bi bi-wallet2 me-2 text-success"></i>
                     ช่องทางการชำระเงิน
                   </h6>
-
-                  {msg.text && (
-                    <Alert variant={msg.type} className="rounded-3 shadow-sm">
-                      {msg.text}
-                    </Alert>
-                  )}
 
                   <div className="card border-0 shadow-sm mb-4 bg-white rounded-3">
                     <div className="card-body">
@@ -262,10 +252,6 @@ export default function Checkout() {
                           ร้านค้ายังไม่ได้ตั้งค่าบัญชีรับชำระเงิน
                         </Alert>
                       )}
-                      <div className="mt-3 p-2 bg-warning bg-opacity-10 border border-warning border-opacity-20 rounded text-warning x-small">
-                        <i className="bi bi-info-circle me-1"></i>
-                        กรุณาโอนเงินและแนบหลักฐานภายในเวลาที่กำหนด
-                      </div>
                     </div>
                   </div>
 
@@ -318,6 +304,12 @@ export default function Checkout() {
                         </>
                       ) : "ยืนยันการสั่งซื้อและจ่ายเงิน"}
                     </Button>
+                    
+                    {msg.text && (
+                      <Alert variant={msg.type} className="mt-3 mb-0 rounded-3 shadow-sm text-center fw-bold">
+                        {msg.text}
+                      </Alert>
+                    )}
                   </Form>
                 </Card.Body>
               </Card>
