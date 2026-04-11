@@ -54,28 +54,29 @@ export default function VendorMenu() {
 
   const addToCart = (it) => {
     const sel = state[it.id] || { addonKey: "normal", qty: 1 };
-    const addon = (it.addons || []).find(a => a.key === sel.addonKey) || { extra: 0, label: "ธรรมดา" };
+    const addon = (it.addons || []).find(a => a.key === sel.addonKey);
     
     // Correctly pull base price from prices.regular or fallback to it.price
     const basePrice = Number(it.prices?.regular || it.price || 0);
-    const finalPrice = basePrice + Number(addon.extra || 0);
+    const finalPrice = basePrice + Number(addon?.extra || 0);
+    const finalName = addon?.label ? `${it.name} - ${addon.label}` : it.name;
 
     add({
-      id: `${it.id}_${sel.addonKey}`,
-      name: `${it.name} - ${addon.label}`,
+      id: addon ? `${it.id}_${addon.key}` : it.id,
+      name: finalName,
       price: finalPrice,
       vendorId: vid,
       vendorName: vendor?.seller?.shopName || vendor?.name || "ร้านค้า",
       basePrice,
-      addon,                 
+      addon: addon || null,                 
     }, sel.qty);
   };
 
   const openConfirmAdd = (it) => {
     const sel = state[it.id] || { addonKey: "normal", qty: 1 };
-    const addon = (it.addons || []).find(a => a.key === sel.addonKey) || { extra: 0, label: "ธรรมดา" };
+    const addon = (it.addons || []).find(a => a.key === sel.addonKey);
     const basePrice = Number(it.prices?.regular || it.price || 0);
-    const finalPrice = basePrice + Number(addon.extra || 0);
+    const finalPrice = basePrice + Number(addon?.extra || 0);
 
     setPendingItem({
       ...it,
@@ -201,7 +202,9 @@ export default function VendorMenu() {
           {pendingItem && (
             <div>
               <div className="fw-bold mb-1">{pendingItem.name}</div>
-              <div className="text-muted small mb-2">ตัวเลือก: {pendingItem.addon?.label || "ธรรมดา"}</div>
+              {pendingItem.addon?.label && (
+                <div className="text-muted small mb-2">ตัวเลือก: {pendingItem.addon.label}</div>
+              )}
               <div className="text-muted small mb-2">จำนวน: {pendingItem.qty}</div>
               <div className="fw-bold text-success">
                 รวม ฿{(pendingItem.finalPrice * pendingItem.qty).toLocaleString()}
