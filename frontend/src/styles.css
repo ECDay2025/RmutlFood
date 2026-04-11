@@ -1,0 +1,316 @@
+:root {
+  --bs-success: #22c55e;        /* เขียวหลัก */
+  --bs-success-rgb: 34, 197, 94;
+  --page-max-width: 1200px;
+  --surface-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+}
+
+/* styles.css */
+.btn-custom-danger {
+  background-color: #ff1818; /* แดงเข้ม */
+  color: #f8f8f8;
+  border: none;
+}
+
+.btn-custom-danger:hover {
+  background-color: #ff0000; /* แดงเข้มขึ้นเมื่อ hover */
+}
+
+html {
+  overflow-x: hidden;
+}
+
+body {
+  background: #f8fafc;
+  color: #0f172a;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.container,
+.container-sm,
+.container-md,
+.container-lg,
+.container-xl,
+.container-xxl {
+  width: min(100%, var(--page-max-width));
+}
+
+.card {
+  overflow-wrap: anywhere;
+}
+
+.modal-footer {
+  gap: 0.75rem;
+}
+
+.modal-footer .btn {
+  min-height: 44px;
+}
+
+/* โฟกัสปุ่ม toggle ไม่ให้มีกรอบหนา */
+.navbar-toggler:focus{ box-shadow:none; }
+
+.navbar .nav-link {
+  white-space: nowrap;
+}
+
+.page-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.page-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.inline-summary-box {
+  width: 100%;
+  max-width: 320px;
+}
+
+.touch-card {
+  box-shadow: var(--surface-shadow);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 480px;
+}
+
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+
+/* ===== ตาราง: จัด "ราคา" และ "จัดการ" ===== */
+
+/* คอลัมน์ราคา (คอลัมน์ที่ 3) ให้อยู่กึ่งกลางทั้งหัวและข้อมูล */
+.table th:nth-child(3),
+.table td:nth-child(3) {
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+
+/* คอลัมน์ "จัดการ" ให้อยู่กึ่งกลาง (ทับ .text-end เดิม) */
+.table th:last-child,
+.table td:last-child {
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+
+/* ระยะปุ่มในคอลัมน์จัดการ */
+.table td:last-child .btn { margin: 0 .2rem; }
+
+
+
+/* ===== Mobile tidy-up ===== */
+/* มือถือ */
+@media (max-width: 576px) {
+  .container,
+  .container-sm,
+  .container-md,
+  .container-lg,
+  .container-xl,
+  .container-xxl {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  h1, .h1 { font-size: 1.85rem; }
+  h2, .h2 { font-size: 1.55rem; }
+  h3, .h3 { font-size: 1.35rem; }
+  h4, .h4 { font-size: 1.2rem; }
+  h5, .h5 { font-size: 1.05rem; }
+
+  .navbar .container {
+    align-items: flex-start;
+  }
+
+  .navbar-collapse {
+    padding-top: 0.75rem;
+  }
+
+  .navbar .nav-link {
+    padding-top: 0.65rem;
+    padding-bottom: 0.65rem;
+    white-space: normal;
+  }
+
+  .navbar .btn {
+    width: 100%;
+  }
+
+  .page-toolbar,
+  .page-toolbar-actions,
+  .status-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .page-toolbar-actions > * {
+    width: 100%;
+  }
+
+  .inline-summary-box {
+    max-width: none;
+  }
+
+  .modal-dialog {
+    margin: 0.75rem;
+  }
+
+  .modal-body,
+  .modal-footer,
+  .card-body {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  .modal-footer .btn {
+    width: 100%;
+    margin: 0 !important;
+  }
+
+  /* เปิดเลื่อนขวาใน wrapper ของ Bootstrap */
+  .table-responsive {
+    overflow-x: auto !important;   /* <— สำคัญ */
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch; /* เลื่อนลื่นบนมือถือ */
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,.06);
+  }
+
+  /* บังคับความกว้างขั้นต่ำของตารางเพื่อให้เกิดการ scroll-x */
+  .table {
+    min-width: 560px;              /* ปรับตัวเลขได้ 520–640 ตามจำนวนคอลัมน์ */
+    font-size: .95rem;
+  }
+
+  .table th, .table td { 
+    padding: .55rem .6rem; 
+    white-space: nowrap;           /* ไม่ตัดคำทุกคอลัมน์ */
+  }
+  .table td:nth-child(2){
+    white-space: normal;           /* ยอมตัดบรรทัดเฉพาะคอลัมน์ชื่อเมนู */
+  }
+  .table td:last-child{ 
+    min-width: 140px;              /* คอลัมน์ปุ่มไม่โดนบีบ */
+  }
+
+  .input-group,
+  .form-control,
+  .form-select,
+  .btn {
+    min-height: 44px;
+  }
+
+  .btn-group {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .btn-group > .btn {
+    width: 100%;
+  }
+}
+
+/* ---- ปรับ input datetime-local ---- */
+.pickup-input {
+  max-width: 320px;   /* จำกัดความกว้าง ไม่ให้กินเต็ม */
+  min-width: 220px;
+  height: 40px;       /* ให้สูงเท่ากับปุ่มอื่น ๆ */
+}
+
+/* กลุ่มควบคุมจำนวน */
+.qty-group {
+  max-width: 100px;              /* รวมทั้งชุดไม่กว้างเกิน */
+}
+
+/* ปุ่ม − / + ขนาดเท่ากัน */
+.qty-btn {
+  width: 32px !important;
+  height: 32px !important;
+  padding: 0 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-color: #ced4da !important;  /* ให้กรอบสีเดียวกับ input */
+}
+
+/* ช่องตัวเลข: สูงเท่าปุ่ม + ข้อความกึ่งกลาง */
+.qty-input {
+  width: 56px !important;
+  height: 32px !important;
+  padding: 0 !important;
+  text-align: center;
+  font-size: 14px;
+  line-height: 32px;             /* ช่วยจัดกึ่งกลางแนวตั้งในบางเบราว์เซอร์ */
+}
+
+/* ซ่อน spinner ของ number input (Chrome/Edge/Safari) */
+.qty-input::-webkit-outer-spin-button,
+.qty-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+/* Firefox */
+.qty-input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* ย่อเพิ่มสำหรับจอมือถือเล็ก ๆ */
+@media (max-width: 576px) {
+  .qty-group { max-width: 120px; }
+  .qty-btn   { width: 32px !important; height: 30px !important; }
+  .qty-input { width: 50px !important; height: 30px !important; line-height: 30px; font-size: 13px; }
+  .pickup-input {
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .table {
+    min-width: 640px;
+  }
+
+  .d-flex.justify-content-between.align-items-center.mb-4,
+  .d-flex.justify-content-between.align-items-center.mb-3,
+  .d-flex.justify-content-between.align-items-center.mb-2,
+  .d-flex.justify-content-end,
+  .d-flex.justify-content-between {
+    gap: 0.75rem;
+  }
+
+  .rounded-pill.px-4,
+  .rounded-pill.px-3 {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+}
+
+@media (max-width: 992px) {
+  .desktop-end-summary {
+    justify-content: stretch !important;
+  }
+
+  .desktop-end-summary > div {
+    width: 100%;
+    max-width: none !important;
+  }
+}
