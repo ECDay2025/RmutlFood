@@ -1,7 +1,9 @@
 import { useState, useEffect } from "react";
+import usePageTitle from "../../hooks/usePageTitle";
 import api from "../../services/api";
 
 export default function Dashboard() {
+  usePageTitle("ภาพรวมระบบ");
   const [summary, setSummary] = useState({
     totalUsers: 0,
     totalVendors: 0,
@@ -50,39 +52,39 @@ export default function Dashboard() {
       </div>
 
       {/* Stats Summary */}
-      <div className="row g-4">
-        <div className="col-md-4">
-          <div className="card border-0 shadow-sm rounded-4 p-4 text-center h-100 bg-white">
-            <h6 className="text-muted mb-2">จำนวนผู้ใช้ทั้งหมด</h6>
-            <h2 className="fw-bold text-dark">{summary.totalUsers}</h2>
-            <small className="text-muted">บัญชีที่ลงทะเบียนในระบบ</small>
+      <div className="row g-3 g-md-4">
+        <div className="col-6 col-md-4">
+          <div className="card border-0 shadow-sm rounded-4 p-3 p-md-4 text-center h-100 bg-white">
+            <h6 className="text-muted mb-2 small">จำนวนผู้ใช้ทั้งหมด</h6>
+            <h2 className="fw-bold text-dark fs-3 fs-md-2">{summary.totalUsers}</h2>
+            <small className="text-muted d-block text-truncate">บัญชีที่ลงทะเบียนในระบบ</small>
           </div>
         </div>
-        <div className="col-md-4">
-          <div className="card border-0 shadow-sm rounded-4 p-4 text-center h-100 bg-white">
-            <h6 className="text-muted mb-2">จำนวนร้านค้าทั้งหมด</h6>
-            <h2 className="fw-bold text-success">{summary.totalVendors}</h2>
-            <small className="text-muted">ร้านอาหารที่เปิดให้บริการ</small>
+        <div className="col-6 col-md-4">
+          <div className="card border-0 shadow-sm rounded-4 p-3 p-md-4 text-center h-100 bg-white">
+            <h6 className="text-muted mb-2 small">จำนวนร้านค้าทั้งหมด</h6>
+            <h2 className="fw-bold text-success fs-3 fs-md-2">{summary.totalVendors}</h2>
+            <small className="text-muted d-block text-truncate">ร้านอาหารที่เปิดให้บริการ</small>
           </div>
         </div>
-        <div className="col-md-4">
-          <div className="card border-0 shadow-sm rounded-4 p-4 text-center h-100 bg-white">
-            <h6 className="text-muted mb-2">จำนวนคำสั่งซื้อทั้งหมด</h6>
-            <h2 className="fw-bold text-primary">{summary.totalOrders}</h2>
-            <small className="text-muted">รายการสั่งอาหารทั้งหมด</small>
+        <div className="col-6 col-md-4">
+          <div className="card border-0 shadow-sm rounded-4 p-3 p-md-4 text-center h-100 bg-white">
+            <h6 className="text-muted mb-2 small">จำนวนคำสั่งซื้อทั้งหมด</h6>
+            <h2 className="fw-bold text-primary fs-3 fs-md-2">{summary.totalOrders}</h2>
+            <small className="text-muted d-block text-truncate">รายการสั่งอาหารทั้งหมด</small>
           </div>
         </div>
         
-        <div className="col-md-6">
-          <div className="card border-0 shadow-sm rounded-4 p-4 text-center bg-white border-start border-warning border-4">
-            <h6 className="text-muted mb-1">การชำระเงินรอตรวจสอบ</h6>
-            <h2 className="fw-bold text-warning mb-0">{summary.pendingPayments}</h2>
+        <div className="col-6 col-md-6">
+          <div className="card border-0 shadow-sm rounded-4 p-3 p-md-4 text-center bg-white border-start border-warning border-4 h-100 justify-content-center">
+            <h6 className="text-muted mb-1 small">การชำระเงินรอตรวจสอบ</h6>
+            <h2 className="fw-bold text-warning mb-0 fs-3 fs-md-2">{summary.pendingPayments}</h2>
           </div>
         </div>
-        <div className="col-md-6">
-          <div className="card border-0 shadow-sm rounded-4 p-4 text-center bg-white border-start border-danger border-4">
-            <h6 className="text-muted mb-1">ข้อร้องเรียนรอดำเนินการ</h6>
-            <h2 className="fw-bold text-danger mb-0">{summary.pendingComplaints}</h2>
+        <div className="col-6 col-md-6">
+          <div className="card border-0 shadow-sm rounded-4 p-3 p-md-4 text-center bg-white border-start border-danger border-4 h-100 justify-content-center">
+            <h6 className="text-muted mb-1 small">ข้อร้องเรียนรอดำเนินการ</h6>
+            <h2 className="fw-bold text-danger mb-0 fs-3 fs-md-2">{summary.pendingComplaints}</h2>
           </div>
         </div>
       </div>
