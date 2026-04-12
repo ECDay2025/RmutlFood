@@ -49,7 +49,7 @@ export default function AccountManagement() {
         name: user.name || "",
         email: user.email || "",
         password: "", // Don't show password
-        role: user.role || "customer",
+        role: user.role === "seller" ? "vendor" : (user.role || "customer"),
         shopName: user.seller?.shopName || ""
       });
     } else {

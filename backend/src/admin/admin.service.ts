@@ -165,6 +165,10 @@ export class AdminService {
           prefix: 'SHO',
           qrCodeUrl: existing.seller?.qrCodeUrl || '/assets/images/QR_Code_Mockup.png'
         };
+      } else {
+        // Remove seller info if switching AWAY from seller to customer/admin
+        const admin = require('firebase-admin');
+        dataToUpdate.seller = admin.firestore.FieldValue.delete();
       }
     } else if (existing.seller) {
       dataToUpdate.seller = existing.seller;
