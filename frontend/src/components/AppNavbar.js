@@ -205,7 +205,7 @@ export default function AppNavbar({ authed, role, onLogout }) {
             {isGuest && (
               <>
                 <div className="d-flex flex-column align-items-stretch gap-2 w-100 mx-auto mx-md-0 ms-md-2 mt-3 mt-md-0 pb-2 pb-md-0" style={{ maxWidth: '320px' }}>
-                  <Nav.Link as={NavLink} to="/vendor/login" className="text-muted fw-semibold text-center" onClick={handleClose}>
+                  <Nav.Link as={NavLink} to="/vendor/login" className="text-muted fw-semibold text-center mb-1" onClick={handleClose}>
                     สำหรับร้านค้า
                   </Nav.Link>
 
