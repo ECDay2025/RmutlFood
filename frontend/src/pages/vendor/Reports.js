@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import { Alert, Card, Col, Container, Row, Spinner, Table, Badge } from "react-bootstrap";
 import api from "../../services/api";
+import usePageTitle from "../../hooks/usePageTitle";
 
 const numberFormatter = new Intl.NumberFormat("th-TH");
 
 export default function Reports() {
+  usePageTitle("รายงานร้านค้า");
   const sellerId = localStorage.getItem("userEmail") || "";
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -66,28 +68,28 @@ export default function Reports() {
         </div>
       </div>
 
-      <Row className="g-3 mb-4">
-        <Col md={6} xl={3}>
+      <Row className="g-2 g-md-3 mb-4">
+        <Col xs={6} md={6} xl={3}>
           <StatCard
             title="ยอดขายรวม"
             value={`฿${numberFormatter.format(summary.totalSales || 0)}`}
             tone="success"
           />
         </Col>
-        <Col md={6} xl={3}>
+        <Col xs={6} md={6} xl={3}>
           <StatCard
             title="จำนวนออเดอร์"
             value={numberFormatter.format(summary.totalOrders || 0)}
           />
         </Col>
-        <Col md={6} xl={3}>
+        <Col xs={6} md={6} xl={3}>
           <StatCard
             title="ออเดอร์สำเร็จ"
             value={numberFormatter.format(summary.successOrders || 0)}
             tone="primary"
           />
         </Col>
-        <Col md={6} xl={3}>
+        <Col xs={6} md={6} xl={3}>
           <StatCard
             title="ออเดอร์ยกเลิก"
             value={numberFormatter.format(summary.cancelledOrders || 0)}
@@ -138,11 +140,23 @@ export default function Reports() {
           <Card className="border-0 shadow-sm rounded-4 h-100">
             <Card.Body className="p-4">
               <h5 className="fw-bold mb-3">สถานะออเดอร์ปัจจุบัน</h5>
-              <StatusRow label="รอตรวจสอบสลิป" value={summary.verifyingOrders || 0} tone="info" />
-              <StatusRow label="กำลังทำอาหาร" value={summary.preparingOrders || 0} tone="warning" />
-              <StatusRow label="อาหารพร้อมรับ" value={summary.readyOrders || 0} tone="primary" />
-              <StatusRow label="สำเร็จแล้ว" value={summary.successOrders || 0} tone="success" />
-              <StatusRow label="ยกเลิก" value={summary.cancelledOrders || 0} tone="danger" />
+              <Row className="g-2">
+                <Col xs={6} lg={12}>
+                  <StatusRow label="รอตรวจสอบสลิป" value={summary.verifyingOrders || 0} tone="info" />
+                </Col>
+                <Col xs={6} lg={12}>
+                  <StatusRow label="กำลังทำอาหาร" value={summary.preparingOrders || 0} tone="warning" />
+                </Col>
+                <Col xs={6} lg={12}>
+                  <StatusRow label="อาหารพร้อมรับ" value={summary.readyOrders || 0} tone="primary" />
+                </Col>
+                <Col xs={6} lg={12}>
+                  <StatusRow label="สำเร็จแล้ว" value={summary.successOrders || 0} tone="success" />
+                </Col>
+                <Col xs={6} lg={12}>
+                  <StatusRow label="ยกเลิก" value={summary.cancelledOrders || 0} tone="danger" />
+                </Col>
+              </Row>
             </Card.Body>
           </Card>
         </Col>
@@ -161,9 +175,9 @@ function StatCard({ title, value, tone = "dark" }) {
 
   return (
     <Card className="border-0 shadow-sm rounded-4 text-center h-100">
-      <Card.Body className="p-4">
-        <div className="small text-muted mb-2">{title}</div>
-        <div className={`fw-bold fs-3 ${toneClass}`}>{value}</div>
+      <Card.Body className="p-3 p-md-4">
+        <div className="small text-muted mb-1 mb-md-2 text-truncate">{title}</div>
+        <div className={`fw-bold fs-4 fs-md-3 ${toneClass}`}>{value}</div>
       </Card.Body>
     </Card>
   );
@@ -179,9 +193,9 @@ function StatusRow({ label, value, tone }) {
   }[tone] || "secondary";
 
   return (
-    <div className="status-row py-3 border-bottom">
-      <div>{label}</div>
-      <Badge bg={badgeTone} className="rounded-pill px-3">
+    <div className="status-row p-3 bg-light rounded-4 h-100 d-flex flex-column align-items-center justify-content-center text-center">
+      <div className="small text-muted mb-2 text-truncate w-100">{label}</div>
+      <Badge bg={badgeTone} className="rounded-pill px-3 fs-6">
         {numberFormatter.format(value)}
       </Badge>
     </div>
