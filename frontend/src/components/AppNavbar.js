@@ -204,29 +204,51 @@ export default function AppNavbar({ authed, role, onLogout }) {
 
             {isGuest && (
               <>
-                <div className="d-flex flex-column align-items-stretch gap-1 w-100 mx-auto mx-md-0 ms-md-2 mt-3 mt-md-0 pb-2 pb-md-0" style={{ maxWidth: '320px' }}>
-                  <Nav.Link as={NavLink} to="/vendor/login" className="text-muted fw-semibold text-center py-1" onClick={handleClose}>
+                {/* Guest Menu for Mobile (Vertical) */}
+                <div className="d-flex d-md-none flex-column align-items-stretch gap-1 w-100 mx-auto mt-3 pb-2" style={{ maxWidth: '320px' }}>
+                  <Nav.Link as={NavLink} to="/vendor/login" className="text-muted fw-semibold text-center p-1" onClick={handleClose}>
                     สำหรับร้านค้า
                   </Nav.Link>
-
-                  <Nav.Link as={NavLink} to="/admin/login" className="text-muted fw-semibold text-center py-1" onClick={handleClose}>
+                  <Nav.Link as={NavLink} to="/admin/login" className="text-muted fw-semibold text-center p-1" onClick={handleClose}>
                     สำหรับแอดมิน
                   </Nav.Link>
 
-                  <div className="d-flex align-items-center gap-2 text-muted small justify-content-center">
+                  <div className="d-flex align-items-center gap-2 text-muted small justify-content-center my-2">
                     <span className="flex-grow-1 border-top"></span>
-                    <span className="fw-bold">เข้าสู่ระบบ / สมัครสมาชิก</span>
+                    <span className="fw-bold px-2">เข้าสู่ระบบ / สมัครสมาชิก</span>
                     <span className="flex-grow-1 border-top"></span>
                   </div>
 
-                  <Link to="/login" onClick={handleClose} className="text-decoration-none w-100">
-                    <Button variant="success" className="w-100 fw-bold rounded-pill py-2 text-white border-0 shadow-sm" style={{ backgroundColor: '#198754' }}>
+                  <div className="d-grid gap-2">
+                    <Link to="/login" onClick={handleClose} className="text-decoration-none">
+                      <Button variant="success" className="w-100 fw-bold rounded-pill py-2 shadow-sm border-0" style={{ backgroundColor: '#198754' }}>
+                        เข้าสู่ระบบ
+                      </Button>
+                    </Link>
+                    <Link to="/register" onClick={handleClose} className="text-decoration-none">
+                      <Button variant="outline-success" className="w-100 fw-bold rounded-pill py-2 bg-white shadow-sm font-weight-bold">
+                        สมัครสมาชิก
+                      </Button>
+                    </Link>
+                  </div>
+                </div>
+
+                {/* Guest Menu for PC (Horizontal) */}
+                <div className="d-none d-md-flex align-items-center gap-3 ms-2">
+                  <Nav.Link as={NavLink} to="/vendor/login" className="text-muted fw-semibold px-2" onClick={handleClose}>
+                    สำหรับร้านค้า
+                  </Nav.Link>
+                  <Nav.Link as={NavLink} to="/admin/login" className="text-muted fw-semibold px-2" onClick={handleClose}>
+                    สำหรับแอดมิน
+                  </Nav.Link>
+                  <div className="vr mx-2 text-muted opacity-25" style={{ height: '24px' }}></div>
+                  <Link to="/login" onClick={handleClose}>
+                    <Button variant="success" className="fw-bold rounded-pill px-4 py-2 shadow-sm border-0" style={{ backgroundColor: '#198754' }}>
                       เข้าสู่ระบบ
                     </Button>
                   </Link>
-
-                  <Link to="/register" onClick={handleClose} className="text-decoration-none w-100">
-                    <Button variant="outline-success" className="w-100 fw-bold rounded-pill py-2 bg-white shadow-sm">
+                  <Link to="/register" onClick={handleClose}>
+                    <Button variant="outline-success" className="fw-bold rounded-pill px-4 py-2 bg-white shadow-sm">
                       สมัครสมาชิก
                     </Button>
                   </Link>
