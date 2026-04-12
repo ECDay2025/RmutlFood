@@ -139,7 +139,7 @@ export default function AppNavbar({ authed, role, onLogout }) {
     >
       <Container>
         <Navbar.Brand as={Link} to={brandHome} className="fw-bold text-success" onClick={handleClose}>
-          RMUTL Foods
+          RMUTL Shop
         </Navbar.Brand>
 
         <Navbar.Toggle aria-controls="main-nav" />
@@ -204,25 +204,29 @@ export default function AppNavbar({ authed, role, onLogout }) {
 
             {isGuest && (
               <>
-                <Nav.Link as={NavLink} to="/vendor/login" className="text-muted fw-semibold" onClick={handleClose}>
-                  สำหรับร้านค้า
-                </Nav.Link>
+                <div className="d-flex flex-column align-items-stretch gap-2 w-100 mx-auto mx-md-0 ms-md-2 mt-3 mt-md-0 pb-2 pb-md-0" style={{ maxWidth: '320px' }}>
+                  <Nav.Link as={NavLink} to="/vendor/login" className="text-muted fw-semibold text-center" onClick={handleClose}>
+                    สำหรับร้านค้า
+                  </Nav.Link>
 
-                <Nav.Link as={NavLink} to="/admin/login" className="text-muted fw-semibold" onClick={handleClose}>
-                  สำหรับแอดมิน
-                </Nav.Link>
+                  <Nav.Link as={NavLink} to="/admin/login" className="text-muted fw-semibold text-center" onClick={handleClose}>
+                    สำหรับแอดมิน
+                  </Nav.Link>
 
-                <span className="d-none d-md-inline px-2 text-muted fw-bold">|</span>
+                  <div className="d-flex align-items-center gap-2 text-muted small justify-content-center">
+                    <span className="flex-grow-1 border-top"></span>
+                    <span className="fw-bold">เข้าสู่ระบบ / สมัครสมาชิก</span>
+                    <span className="flex-grow-1 border-top"></span>
+                  </div>
 
-                <div className="d-flex flex-row gap-2 ms-md-2 mt-3 mt-md-0 pb-2 pb-md-0 w-100" style={{ maxWidth: '300px' }}>
-                  <Link to="/login" onClick={handleClose} className="text-decoration-none flex-fill">
-                    <Button variant="success" className="w-100 fw-bold rounded-pill px-3 text-white border-0 shadow-sm" style={{ backgroundColor: '#198754' }}>
+                  <Link to="/login" onClick={handleClose} className="text-decoration-none w-100">
+                    <Button variant="success" className="w-100 fw-bold rounded-pill py-2 text-white border-0 shadow-sm" style={{ backgroundColor: '#198754' }}>
                       เข้าสู่ระบบ
                     </Button>
                   </Link>
 
-                  <Link to="/register" onClick={handleClose} className="text-decoration-none flex-fill">
-                    <Button variant="outline-success" className="w-100 fw-bold rounded-pill px-3 bg-white shadow-sm">
+                  <Link to="/register" onClick={handleClose} className="text-decoration-none w-100">
+                    <Button variant="outline-success" className="w-100 fw-bold rounded-pill py-2 bg-white shadow-sm">
                       สมัครสมาชิก
                     </Button>
                   </Link>
