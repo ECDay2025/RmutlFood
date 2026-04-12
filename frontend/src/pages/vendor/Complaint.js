@@ -1,8 +1,10 @@
 import { useState, useEffect } from "react";
 import { Container, Card, Form, Button, Table, Badge, Alert, Spinner, Row, Col } from "react-bootstrap";
 import api from "../../services/api";
+import usePageTitle from "../../hooks/usePageTitle";
 
 export default function VendorComplaint() {
+  usePageTitle("ศูนย์ช่วยเหลือร้านค้า");
   const email = localStorage.getItem("userEmail");
   const [form, setForm] = useState({
     orderId: "",

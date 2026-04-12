@@ -13,8 +13,10 @@ import {
   Table,
 } from "react-bootstrap";
 import api from "../../services/api";
+import usePageTitle from "../../hooks/usePageTitle";
 
 export default function MenuManage() {
+  usePageTitle("จัดการเมนูร้านค้า");
   const sellerId = localStorage.getItem("userEmail") || "";
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -197,11 +199,6 @@ export default function MenuManage() {
                       placeholder="ชื่อเมนู / ราคา"
                     />
                   </InputGroup>
-                </Col>
-                <Col xs="auto">
-                  <Button variant="outline-success" className="rounded-pill px-3" onClick={fetchMenus}>
-                    รีโหลดข้อมูล
-                  </Button>
                 </Col>
               </Row>
 

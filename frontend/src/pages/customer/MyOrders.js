@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Container, Card, Table, Badge, Spinner, Alert, Button, Modal } from "react-bootstrap";
 import api from "../../services/api";
+import usePageTitle from "../../hooks/usePageTitle";
 
 const ORDER_STATUS_DETAILS = {
   pending_payment: { color: "secondary", text: "รอชำระเงิน", step: 0 },
@@ -33,10 +34,12 @@ const StatusBadge = ({ s }) => {
 };
 
 export default function MyOrders() {
+  usePageTitle("ประวัติการสั่งซื้อ");
   const email = localStorage.getItem("userEmail");
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [vendorNames, setVendorNames] = useState({});
   
   // Tracking Modal
   const [showTrack, setShowTrack] = useState(false);
@@ -49,6 +52,45 @@ export default function MyOrders() {
     const intervalId = window.setInterval(refreshOrderStatuses, 10000);
     return () => window.clearInterval(intervalId);
   }, [email]);
+
+  useEffect(() => {
+    const loadVendorNames = async () => {
+      const sellerIds = [...new Set(
+        orders.map((order) => order.sellerId).filter(Boolean)
+      )];
+
+      const missingSellerIds = sellerIds.filter(
+        (sellerId) => !vendorNames[sellerId]
+      );
+
+      if (missingSellerIds.length === 0) return;
+
+      try {
+        const results = await Promise.allSettled(
+          missingSellerIds.map((sellerId) => api.get(`/customer/vendors/${sellerId}`))
+        );
+
+        const nextMap = {};
+        results.forEach((result, index) => {
+          const sellerId = missingSellerIds[index];
+          if (result.status === "fulfilled") {
+            const data = result.value.data || {};
+            nextMap[sellerId] = data.seller?.shopName || data.shopName || data.name || "ร้านค้า";
+          }
+        });
+
+        if (Object.keys(nextMap).length > 0) {
+          setVendorNames((prev) => ({ ...prev, ...nextMap }));
+        }
+      } catch (err) {
+        console.error("Load vendor names failed:", err);
+      }
+    };
+
+    if (orders.length > 0) {
+      loadVendorNames();
+    }
+  }, [orders, vendorNames]);
 
   const fetchOrders = async () => {
     setLoading(true);
@@ -118,6 +160,13 @@ export default function MyOrders() {
   const openTracking = (order) => {
     setActiveOrder(order);
     setShowTrack(true);
+  };
+
+  const getVendorName = (order) => {
+    return order?.vendorName
+      || vendorNames[order?.sellerId]
+      || order?.shopName
+      || "ร้านค้า";
   };
 
   const getStepClass = (step, currentStep) => {
@@ -195,7 +244,7 @@ export default function MyOrders() {
                     </td>
                     <td>
                       <div className="fw-semibold">{o.items[0]?.name}{o.items.length > 1 ? ` และอีก ${o.items.length - 1} รายการ` : ""}</div>
-                      <div className="small text-muted">{o.vendorName || "ร้านค้าพาร์ทเนอร์"}</div>
+                      <div className="small text-muted">{getVendorName(o)}</div>
                     </td>
                     <td className="text-end fw-bold text-success">
                       ฿{Number(o.total).toLocaleString()}

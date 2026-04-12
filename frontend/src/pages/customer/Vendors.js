@@ -2,8 +2,10 @@ import { useEffect, useState } from "react";
 import { Container, Row, Col, Card, Button, Spinner } from "react-bootstrap";
 import { Link, useLocation } from "react-router-dom";
 import api from "../../services/api";
+import usePageTitle from "../../hooks/usePageTitle";
 
 export default function Vendors() {
+  usePageTitle("เลือกร้านอาหาร");
   const location = useLocation();
   const prefetchedVendors = location.state?.prefetchedVendors;
   const [vendors, setVendors] = useState(() => prefetchedVendors || []);

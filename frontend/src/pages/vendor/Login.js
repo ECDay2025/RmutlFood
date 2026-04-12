@@ -2,8 +2,10 @@ import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { Container, Row, Col, Card, Form, Button, FloatingLabel, Alert } from "react-bootstrap";
 import authService from "../../services/authService";
+import usePageTitle from "../../hooks/usePageTitle";
 
 export default function Login({ onLogin }) {
+  usePageTitle("เข้าสู่ระบบร้านค้า");
   const [form, setForm] = useState({ email: "", password: "" });
   const [err, setErr] = useState("");
   const [loading, setLoading] = useState(false);

@@ -3,8 +3,10 @@ import { useMemo, useState, useEffect } from "react";
 import { Container, Row, Col, Card, Button, Badge, Form, Spinner } from "react-bootstrap";
 import api from "../../services/api";
 import { useCart } from "../../context/CartContext";
+import usePageTitle from "../../hooks/usePageTitle";
 
 export default function Home() {
+  usePageTitle("สำรวจเมนู");
   const { add } = useCart();
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);

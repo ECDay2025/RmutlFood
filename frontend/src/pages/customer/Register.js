@@ -2,8 +2,10 @@ import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { Container, Card, Form, Button, Alert, InputGroup } from "react-bootstrap";
 import authService from "../../services/authService";
+import usePageTitle from "../../hooks/usePageTitle";
 
 export default function CustomerRegister({ onLogin }) {
+  usePageTitle("สมัครสมาชิกลูกค้า");
   const [form, setForm] = useState({ name: "", email: "", phone: "", password: "", confirm: "" });
   const [msg, setMsg] = useState("");
   const [err, setErr] = useState("");

@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { Container, Card, Form, Button, Alert } from "react-bootstrap";
+import usePageTitle from "../../hooks/usePageTitle";
 
 export default function ForgotPassword() {
+  usePageTitle("ลืมรหัสผ่านร้านค้า");
   const [email, setEmail] = useState("");
   const [msg, setMsg] = useState("");
   const [loading, setLoading] = useState(false);

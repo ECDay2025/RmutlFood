@@ -1,8 +1,10 @@
 import { useState, useEffect } from "react";
 import { Container, Card, Table, Badge, Button, Spinner } from "react-bootstrap";
 import api from "../../services/api";
+import usePageTitle from "../../hooks/usePageTitle";
 
 export default function Complaints() {
+  usePageTitle("จัดการข้อร้องเรียน");
   const [complaints, setComplaints] = useState([]);
   const [loading, setLoading] = useState(true);
 

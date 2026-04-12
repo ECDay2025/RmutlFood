@@ -192,9 +192,6 @@ export default function Orders() {
             <p className="text-muted mb-0">ติดตามและอัปเดตสถานะอาหารให้ลูกค้าแบบเรียลไทม์</p>
           </div>
         </div>
-        <Button variant="outline-success" onClick={fetchOrders} className="rounded-pill px-4 py-2 fw-bold shadow-sm">
-          <i className="bi bi-arrow-clockwise me-1"></i> รีเฟรชข้อมูล
-        </Button>
       </div>
 
       <Card className="border-0 rounded-4 shadow-sm mb-4">

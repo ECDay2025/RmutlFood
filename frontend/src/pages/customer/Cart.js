@@ -3,8 +3,10 @@ import { useState, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { Container, Table, Button, Form, InputGroup, Alert, Card } from "react-bootstrap";
 import { useCart } from "../../context/CartContext";
+import usePageTitle from "../../hooks/usePageTitle";
 
 export default function Cart() {
+  usePageTitle("ตะกร้าสินค้า");
   const { items, update, remove } = useCart();
   const [pickupByVendor, setPickupByVendor] = useState({});
   const nav = useNavigate();

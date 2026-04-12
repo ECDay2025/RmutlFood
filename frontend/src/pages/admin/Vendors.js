@@ -1,6 +1,8 @@
 import { useState } from "react";
+import usePageTitle from "../../hooks/usePageTitle";
 
 export default function Vendors() {
+  usePageTitle("จัดการร้านค้า");
   const [vendors, setVendors] = useState([
     { id: 1, storeName: "ร้านกะเพราอร่อย", owner: "Aom", email: "vendor1@email.com", status: "approved" },
     { id: 2, storeName: "ร้านชาไทยสด", owner: "Bank", email: "vendor2@email.com", status: "pending" },

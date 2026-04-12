@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Container, Card, Badge, Alert, Spinner } from "react-bootstrap";
 import api from "../../services/api";
+import usePageTitle from "../../hooks/usePageTitle";
 
 export default function CustomerNotifications() {
+  usePageTitle("การแจ้งเตือน");
   const email = localStorage.getItem("userEmail");
   const [notifications, setNotifications] = useState([]);
   const [loading, setLoading] = useState(true);

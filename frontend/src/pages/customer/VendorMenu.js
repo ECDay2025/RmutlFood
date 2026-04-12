@@ -21,6 +21,12 @@ export default function VendorMenu() {
     fetchData();
   }, [vid]);
 
+  useEffect(() => {
+    document.title = vendor
+      ? `${vendor.seller?.shopName || vendor.name || "เมนูร้านค้า"} | RMUTL Shop`
+      : `เมนูร้านค้า | RMUTL Shop`;
+  }, [vendor]);
+
   const fetchData = async () => {
     setLoading(true);
     setError("");

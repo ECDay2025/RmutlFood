@@ -337,14 +337,22 @@ export class VendorService {
         ? `คำสั่งซื้อ #${orderId.slice(-6)} ถูกยกเลิก เหตุผล: ${normalizedCancellationReason}`
         : `คำสั่งซื้อ #${orderId.slice(-6)} เปลี่ยนสถานะเป็น: ${this.getStatusLabel(status)}`;
 
+    const customerSnapshot = orderData?.userEmail
+      ? await db.collection('users').where('email', '==', orderData.userEmail).limit(1).get()
+      : null;
+    const customerName = customerSnapshot && !customerSnapshot.empty
+      ? customerSnapshot.docs[0].data()?.name || customerSnapshot.docs[0].data()?.username || orderData.userEmail || 'ลูกค้า'
+      : orderData?.userEmail || 'ลูกค้า';
+
     await db.collection('notifications').add({
       userEmail: orderData.userEmail,
-      title: 'อัปเดตสถานะคำสั่งซื้อ',
+      title: `อัปเดตสถานะคำสั่งซื้อของ ${customerName}`,
       message,
       type: 'order_update',
       orderId,
       status,
       cancellationReason: normalizedCancellationReason,
+      customerName,
       createdAt: updatedAt,
       read: false
     });

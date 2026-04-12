@@ -134,16 +134,23 @@ export class CustomerService {
       const sellerName = sellerDoc.exists
         ? sellerDoc.data()?.shopName || sellerDoc.data()?.name || 'ร้านค้า'
         : 'ร้านค้า';
+      const customerDoc = orderData.userEmail
+        ? await db.collection('users').where('email', '==', orderData.userEmail).limit(1).get()
+        : null;
+      const customerName = customerDoc && !customerDoc.empty
+        ? customerDoc.docs[0].data()?.name || customerDoc.docs[0].data()?.username || orderData.userEmail || 'ลูกค้า'
+        : orderData.userEmail || 'ลูกค้า';
 
       if (sellerEmail) {
         await db.collection('notifications').add({
           recipientEmail: sellerEmail,
-          title: 'มีออเดอร์ใหม่',
-          message: `คุณมีคำสั่งซื้อใหม่ #${orderId.slice(-6)} จากลูกค้า ${orderData.userEmail || ''}`,
+          title: `มีออเดอร์ใหม่จาก ${customerName}`,
+          message: `คุณมีคำสั่งซื้อใหม่ #${orderId.slice(-6)} จากลูกค้า ${customerName}`,
           type: 'order',
           orderId,
           sellerId: newOrder.sellerId,
           sellerName,
+          customerName,
           customerEmail: orderData.userEmail,
           createdAt: new Date().toISOString(),
           read: false,

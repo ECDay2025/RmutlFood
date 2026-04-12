@@ -1,6 +1,8 @@
 import { useState } from "react";
+import usePageTitle from "../../hooks/usePageTitle";
 
 export default function Users() {
+  usePageTitle("จัดการผู้ใช้");
   const [users, setUsers] = useState([
     { id: 1, name: "สมชาย ใจดี", email: "user1@email.com", role: "customer", status: "active" },
     { id: 2, name: "สายฝน พนา", email: "user2@email.com", role: "customer", status: "active" },

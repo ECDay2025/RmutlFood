@@ -2,8 +2,10 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Alert } from "react-bootstrap";
 import authService from "../../services/authService";
+import usePageTitle from "../../hooks/usePageTitle";
 
 export default function AdminLogin({ onLogin }) {
+  usePageTitle("เข้าสู่ระบบแอดมิน");
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");

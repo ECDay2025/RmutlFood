@@ -4,8 +4,10 @@ import {
   Modal, Form, Button, Badge
 } from "react-bootstrap";
 import api from "../../services/api";
+import usePageTitle from "../../hooks/usePageTitle";
 
 export default function AdminProfile() {
+  usePageTitle("โปรไฟล์ผู้ดูแลระบบ");
   const email = useMemo(() => localStorage.getItem("userEmail") || "", []);
 
   const [loading, setLoading]   = useState(true);

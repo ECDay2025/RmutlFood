@@ -4,8 +4,10 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { Container, Card, ListGroup, Form, Button, Badge, Alert, Image, Spinner } from "react-bootstrap";
 import { useCart } from "../../context/CartContext";
 import api from "../../services/api";
+import usePageTitle from "../../hooks/usePageTitle";
 
 export default function Checkout() {
+  usePageTitle("ชำระเงิน");
   const nav = useNavigate();
   const { state } = useLocation();
   const { clearByVendor } = useCart();

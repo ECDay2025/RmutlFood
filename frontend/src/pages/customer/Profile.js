@@ -4,8 +4,10 @@ import {
   Modal, Form, Button, ListGroup, Badge
 } from "react-bootstrap";
 import api from "../../services/api";
+import usePageTitle from "../../hooks/usePageTitle";
 
 export default function Profile() {
+  usePageTitle("โปรไฟล์ลูกค้า");
   const email = useMemo(() => localStorage.getItem("userEmail") || "", []);
   const [loading, setLoading] = useState(true);
   const [err, setErr] = useState("");
@@ -309,4 +311,3 @@ function renderFieldValue(value) {
     </span>
   );
 }
-

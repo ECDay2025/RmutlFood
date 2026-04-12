@@ -1,8 +1,10 @@
 import { useState, useEffect } from "react";
 import { Container, Table, Badge, Button, Modal, Spinner, Image } from "react-bootstrap";
 import api from "../../services/api";
+import usePageTitle from "../../hooks/usePageTitle";
 
 export default function Payments() {
+  usePageTitle("ตรวจสอบการชำระเงิน");
   const [payments, setPayments] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);

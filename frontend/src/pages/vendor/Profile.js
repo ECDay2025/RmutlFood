@@ -4,8 +4,10 @@ import {
   Modal, Form, Button, ListGroup, Badge
 } from "react-bootstrap";
 import api from "../../services/api";
+import usePageTitle from "../../hooks/usePageTitle";
 
 export default function VendorProfile() {
+  usePageTitle("โปรไฟล์ร้านค้า");
   const email = localStorage.getItem("userEmail") || "";
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -202,6 +204,9 @@ export default function VendorProfile() {
                   <div className="p-3 bg-light rounded-4 mb-3 border border-light">
                     <div className="small text-muted mb-1">ธนาคาร</div>
                     <div className="fw-bold mb-2">{renderFieldValue(profile.bankAccount?.bankName)}</div>
+
+                    <div className="small text-muted mb-1">ชื่อบัญชี</div>
+                    <div className="fw-bold mb-2">{renderFieldValue(profile.bankAccount?.accountName)}</div>
                     
                     <div className="small text-muted mb-1">เลขที่บัญชี</div>
                     <div className="fw-bold text-primary h5 font-monospace mb-0">
@@ -365,4 +370,3 @@ function renderFieldValue(value) {
     </span>
   );
 }
-

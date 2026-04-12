@@ -3,8 +3,10 @@ import { useNavigate, Link } from "react-router-dom";
 import { Container, Card, Form, Button, Alert } from "react-bootstrap";
 import authService from "../../services/authService";
 import api from "../../services/api";
+import usePageTitle from "../../hooks/usePageTitle";
 
 export default function CustomerLogin({ onLogin }) {
+  usePageTitle("เข้าสู่ระบบลูกค้า");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [err, setErr] = useState("");

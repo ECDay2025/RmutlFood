@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Container, Card, Badge, Alert, Spinner, Button } from "react-bootstrap";
 import api from "../../services/api";
+import usePageTitle from "../../hooks/usePageTitle";
 
 export default function VendorNotifications() {
+  usePageTitle("การแจ้งเตือนร้านค้า");
   const email = localStorage.getItem("userEmail");
   const [notifications, setNotifications] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -106,7 +108,7 @@ export default function VendorNotifications() {
           </Card.Body>
         </Card>
       ) : (
-        <div className="d-flex flex-column gap-3">
+      <div className="d-flex flex-column gap-3">
           {notifications.map((n) => (
             <Card key={n.id} className={`border-0 rounded-4 shadow-sm ${!n.read ? "border-start border-success border-4" : ""}`}>
               <Card.Body className="p-3 p-md-4">
@@ -114,7 +116,7 @@ export default function VendorNotifications() {
                   <div className="d-flex align-items-center gap-2 mb-2 mb-md-0">
                     {typeBadge(n.type)}
                     {!n.read && <Badge bg="danger" pill>ใหม่</Badge>}
-                    <span className="fw-bold">{n.title}</span>
+                    <span className="fw-bold">{n.title || n.customerName || "การแจ้งเตือน"}</span>
                   </div>
                   <span className="text-muted x-small">
                     {new Date(n.createdAt).toLocaleString('th-TH')}
@@ -122,6 +124,11 @@ export default function VendorNotifications() {
                 </div>
 
                 <div className="bg-light p-3 rounded-4 mt-2">
+                  {n.customerName && (
+                    <div className="small text-muted mb-1">
+                      ลูกค้า: {n.customerName}
+                    </div>
+                  )}
                   <div className="text-dark">{n.message}</div>
                 </div>
               </Card.Body>

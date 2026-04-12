@@ -2,8 +2,10 @@ import { useState } from "react";
 import { Container, Row, Col, Card, Form, Button, FloatingLabel, Alert } from "react-bootstrap";
 import { useNavigate, Link } from "react-router-dom";
 import authService from "../../services/authService";
+import usePageTitle from "../../hooks/usePageTitle";
 
 export default function Register() {
+  usePageTitle("สมัครสมาชิกร้านค้า");
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -131,7 +133,7 @@ export default function Register() {
           </Card>
 
           <p className="text-center text-muted small mt-3 mb-0">
-            © {new Date().getFullYear()} RMUTL Foods
+            © {new Date().getFullYear()} RMUTL Shop
           </p>
         </Col>
       </Row>
