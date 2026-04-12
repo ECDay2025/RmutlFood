@@ -42,19 +42,21 @@ export class CustomerService {
       .where('sellerId', '==', vendorId)
       .get();
 
-    return snapshot.docs.map(doc => ({
-      id: doc.id,
-      ...doc.data()
-    }));
+    return snapshot.docs
+      .map(doc => ({ id: doc.id, ...doc.data() }))
+      .filter((m: any) => m.available !== false);
   }
 
   async getAllMenus() {
     const db = this.firebaseService.getFirestore();
     const snapshot = await db.collection('menus').get();
-    const menus = snapshot.docs.map(doc => ({
+    const allMenus = snapshot.docs.map(doc => ({
       id: doc.id,
       ...doc.data()
     })) as any[];
+
+    // Filter available only
+    const menus = allMenus.filter(m => m.available !== false);
 
     // Join with vendor names
     const sellerIds = [...new Set(menus.map(m => m.sellerId))];
