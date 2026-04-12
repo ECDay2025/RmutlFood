@@ -129,19 +129,45 @@ export class AdminService {
     const db = this.firebaseService.getFirestore();
     const userRef = db.collection('users').doc(userId);
 
+    const existingDoc = await userRef.get();
+    if (!existingDoc.exists) {
+      throw new Error('User not found');
+    }
+
+    const existing = existingDoc.data() || {};
     const dataToUpdate: any = {
-      name: updateData.name,
-      role: updateData.role,
       updatedAt: new Date().toISOString(),
     };
 
-    if (updateData.role === 'seller' || updateData.role === 'vendor') {
-      dataToUpdate.role = 'seller';
-      dataToUpdate.seller = {
-        shopName: updateData.shopName || 'แก้ไขชื่อร้าน',
-        prefix: 'SHO',
-        qrCodeUrl: '/assets/images/QR_Code_Mockup.png'
-      };
+    // Update Email
+    if (typeof updateData.email === 'string' && updateData.email.trim()) {
+      dataToUpdate.email = updateData.email.trim();
+    }
+
+    // Update Password (if provided)
+    if (typeof updateData.password === 'string' && updateData.password.trim()) {
+      dataToUpdate.password = await bcrypt.hash(updateData.password, 10);
+    }
+
+    // Update Name
+    if (typeof updateData.name === 'string' && updateData.name.trim()) {
+      dataToUpdate.name = updateData.name.trim();
+    }
+
+    // Update Role & Dealer Details
+    if (typeof updateData.role === 'string' && updateData.role.trim()) {
+      const newRole = updateData.role.trim();
+      dataToUpdate.role = newRole === 'vendor' ? 'seller' : newRole;
+
+      if (dataToUpdate.role === 'seller') {
+        dataToUpdate.seller = {
+          shopName: updateData.shopName || existing.seller?.shopName || 'แก้ไขชื่อร้าน',
+          prefix: 'SHO',
+          qrCodeUrl: existing.seller?.qrCodeUrl || '/assets/images/QR_Code_Mockup.png'
+        };
+      }
+    } else if (existing.seller) {
+      dataToUpdate.seller = existing.seller;
     }
 
     await userRef.set(dataToUpdate, { merge: true });

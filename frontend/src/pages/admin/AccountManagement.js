@@ -1,8 +1,10 @@
 import { useState, useEffect } from "react";
 import { Modal, Button, Form, Dropdown, Badge } from "react-bootstrap";
 import api from "../../services/api";
+import usePageTitle from "../../hooks/usePageTitle";
 
 export default function AccountManagement() {
+  usePageTitle("จัดการบัญชีผู้ใช้");
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState("all");
@@ -66,10 +68,18 @@ export default function AccountManagement() {
 
   const handleSave = async () => {
     try {
+      const payload = {
+        role: formData.role,
+        ...(formData.name?.trim() ? { name: formData.name.trim() } : {}),
+        ...(formData.shopName?.trim() ? { shopName: formData.shopName.trim() } : {}),
+        ...(formData.email?.trim() ? { email: formData.email.trim() } : {}),
+        ...(formData.password?.trim() ? { password: formData.password } : {}),
+      };
+
       if (editMode) {
-        await api.put(`/admin/users/${selectedUser.id}`, formData);
+        await api.put(`/admin/users/${selectedUser.id}`, payload);
       } else {
-        await api.post("/admin/users", formData);
+        await api.post("/admin/users", payload);
       }
       setShowModal(false);
       fetchUsers();
@@ -237,6 +247,7 @@ export default function AccountManagement() {
               <tbody className="border-top-0">
                 {currentItems.length > 0 ? currentItems.map((user) => {
                   const displayName = user.seller?.shopName || user.name || "Unknown";
+                  const displayNameForVendor = user.seller?.shopName || "Unknown";
                   const roleTheme = {
                     admin: "bg-danger bg-opacity-10 text-danger",
                     vendor: "bg-warning bg-opacity-10 text-warning-emphasis",
@@ -251,11 +262,18 @@ export default function AccountManagement() {
                       <td className="ps-4 py-3">
                         <div className="d-flex align-items-center">
                           <div className="bg-light rounded-circle p-2 me-3 d-flex align-items-center justify-content-center" style={{ width: "40px", height: "40px" }}>
-                            <i className={`bi ${user.role === 'admin' ? 'bi-shield-fill' : user.role === 'vendor' ? 'bi-shop' : 'bi-person-fill'} text-muted`}></i>
+                            <i className={`bi ${
+                              user.role === 'admin'
+                                ? 'bi-shield-fill'
+                                : (user.role === 'vendor' || user.role === 'seller')
+                                  ? 'bi-shop'
+                                  : 'bi-person-fill'
+                            } text-muted`}></i>
                           </div>
                           <div>
-                            <div className={`fw-bold mb-0 ${isBlocked ? "text-muted text-decoration-line-through" : "text-dark"}`}>{displayName}</div>
-                            {user.name && user.seller?.shopName && <small className="text-muted">{user.name}</small>}
+                            <div className={`fw-bold mb-0 ${isBlocked ? "text-muted text-decoration-line-through" : "text-dark"}`}>
+                              {(user.role === "vendor" || user.role === "seller") ? displayNameForVendor : displayName}
+                            </div>
                           </div>
                         </div>
                       </td>
@@ -272,8 +290,8 @@ export default function AccountManagement() {
                       </td>
                       <td className="pe-4 py-3 text-end">
                         <Dropdown align="end">
-                          <Dropdown.Toggle variant="light" size="sm" className="rounded-pill border shadow-sm">
-                            <i className="bi bi-three-dots"></i>
+                          <Dropdown.Toggle variant="light" size="sm" className="rounded-pill border shadow-sm px-3">
+                            จัดการ
                           </Dropdown.Toggle>
                           <Dropdown.Menu className="border-0 shadow rounded-3">
                             <Dropdown.Item onClick={() => handleOpenModal(user)}><i className="bi bi-pencil me-2"></i> แก้ไข</Dropdown.Item>
@@ -338,39 +356,28 @@ export default function AccountManagement() {
         </Modal.Header>
         <Modal.Body className="px-4 py-4">
           <Form className="row g-3">
-            <Form.Group className="col-md-6">
-              <Form.Label className="fw-semibold text-muted small text-uppercase">ชื่อ-นามสกุล / ชื่อแสดงผล <span className="text-danger">*</span></Form.Label>
+            <Form.Group className="col-12">
+              <Form.Label className="fw-semibold text-muted small text-uppercase">ชื่อ-นามสกุล <span className="text-danger">*</span></Form.Label>
               <Form.Control
                 type="text"
-                placeholder="กรอกชื่อ"
+                placeholder="กรอกชื่อและนามสกุลจริง"
                 value={formData.name}
                 onChange={(e) => setFormData({...formData, name: e.target.value})}
                 className="py-2 px-3 rounded-3 shadow-none border"
               />
             </Form.Group>
+
             <Form.Group className="col-md-6">
               <Form.Label className="fw-semibold text-muted small text-uppercase">อีเมลลงชื่อเข้าใช้ <span className="text-danger">*</span></Form.Label>
               <Form.Control
                 type="email"
                 placeholder="example@email.com"
-                disabled={editMode}
                 value={formData.email}
                 onChange={(e) => setFormData({...formData, email: e.target.value})}
-                className={`py-2 px-3 rounded-3 shadow-none border ${editMode ? 'bg-light' : ''}`}
+                className="py-2 px-3 rounded-3 shadow-none border"
               />
             </Form.Group>
-            {!editMode && (
-              <Form.Group className="col-md-6">
-                <Form.Label className="fw-semibold text-muted small text-uppercase">รหัสผ่านเบื้องต้น <span className="text-danger">*</span></Form.Label>
-                <Form.Control
-                  type="password"
-                  placeholder="อย่างน้อย 6 ตัวอักษร"
-                  value={formData.password}
-                  onChange={(e) => setFormData({...formData, password: e.target.value})}
-                  className="py-2 px-3 rounded-3 shadow-none border"
-                />
-              </Form.Group>
-            )}
+
             <Form.Group className="col-md-6">
               <Form.Label className="fw-semibold text-muted small text-uppercase">บทบาทสิทธิ์ในระบบ <span className="text-danger">*</span></Form.Label>
               <Form.Select
@@ -383,6 +390,19 @@ export default function AccountManagement() {
                 <option value="admin">Admin (ผู้ดูแลระบบ)</option>
               </Form.Select>
             </Form.Group>
+
+            <Form.Group className="col-12">
+              <Form.Label className="fw-semibold text-muted small text-uppercase">
+                {editMode ? "รหัสผ่านใหม่ (ปล่อยว่างหากไม่ต้องการเปลี่ยน)" : "รหัสผ่านเบื้องต้น *"}
+              </Form.Label>
+              <Form.Control
+                type="password"
+                placeholder={editMode ? "ระบุรหัสผ่านใหม่เพื่อทำการรีเซ็ต" : "อย่างน้อย 6 ตัวอักษร"}
+                value={formData.password}
+                onChange={(e) => setFormData({...formData, password: e.target.value})}
+                className="py-2 px-3 rounded-3 shadow-none border"
+              />
+            </Form.Group>
             
             {(formData.role === "vendor" || formData.role === "seller") && (
               <Form.Group className="col-12 mt-4 pt-3 border-top">
@@ -390,7 +410,7 @@ export default function AccountManagement() {
                   <i className="bi bi-shop text-warning me-2"></i>ข้อมูลสำหรับร้านค้า
                 </Form.Label>
                 <div className="row">
-                  <div className="col-md-6">
+                  <div className="col-md-12">
                     <Form.Label className="fw-semibold text-muted small text-uppercase">ชื่อร้านอาหาร <span className="text-danger">*</span></Form.Label>
                     <Form.Control
                       type="text"
