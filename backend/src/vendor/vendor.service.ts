@@ -85,8 +85,14 @@ export class VendorService {
     const db = this.firebaseService.getFirestore();
     const menuRef = db.collection('menus').doc(menuId);
     
+    // Resolve sellerId if it's provided in the update payload
+    let finalUpdateData = { ...updateData };
+    if (updateData.sellerId) {
+      finalUpdateData.sellerId = await this.resolveSellerId(updateData.sellerId);
+    }
+
     const dataToUpdate = {
-      ...updateData,
+      ...finalUpdateData,
       price: Number(updateData.price),
       updatedAt: new Date().toISOString()
     };
