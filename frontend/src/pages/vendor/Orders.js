@@ -4,6 +4,7 @@ import {
   InputGroup, Form, Modal, Spinner, Image
 } from "react-bootstrap";
 import api from "../../services/api";
+import usePageTitle from "../../hooks/usePageTitle";
 
 /** ====== สถานะออเดอร์ที่รองรับ ====== */
 const ORDER_STATUS_MAP = {
@@ -21,6 +22,7 @@ const StatusBadge = ({ status }) => {
 };
 
 export default function Orders() {
+  usePageTitle("จัดการคำสั่งซื้อ");
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [q, setQ] = useState("");
@@ -427,7 +429,7 @@ export default function Orders() {
           </Button>
           <Button 
             variant={confirmConfig.variant} 
-            className="rounded-pill px-4" 
+            className="rounded-pill px-4 text-white" 
             onClick={confirmConfig.action}
             disabled={confirmConfig.loading}
           >
