@@ -86,6 +86,7 @@ export default function App() {
     }
   };
 
+  /*
   const Landing = () => (
     <div className="container py-5">
       <section className="bg-success bg-opacity-10 p-4 rounded-4 text-center mb-4">
@@ -113,6 +114,102 @@ export default function App() {
       </section>
     </div>
   );
+  */
+  const LandingExperience = () => (
+    <div className="landing-page">
+      <section className="landing-hero">
+        <div className="container landing-hero-grid">
+          <div className="landing-copy">
+            <span className="landing-kicker">RMUTL Food System</span>
+            <h1>สั่งอาหารในมหาวิทยาลัยให้เร็วขึ้น ง่ายขึ้น และเป็นระบบกว่าเดิม</h1>
+            <p>
+              รวมร้านอาหาร ร้านเครื่องดื่ม และเมนูยอดนิยมในรั้ว RMUTL ไว้ในที่เดียว
+              นักศึกษาสั่งล่วงหน้าได้ ร้านค้าจัดการออเดอร์สะดวก และแอดมินติดตามภาพรวมได้ครบ
+            </p>
+
+            <div className="landing-actions">
+              <a className="btn btn-success btn-lg rounded-pill" href="#/shop/vendors">
+                ดูร้านอาหาร
+              </a>
+              <a className="btn btn-outline-success btn-lg rounded-pill" href="#/vendor/login">
+                สำหรับร้านค้า
+              </a>
+            </div>
+
+            <div className="landing-stats" aria-label="ภาพรวมระบบ">
+              <div>
+                <strong>3</strong>
+                <span>บทบาทหลัก</span>
+              </div>
+              <div>
+                <strong>24/7</strong>
+                <span>ติดตามสถานะ</span>
+              </div>
+              <div>
+                <strong>1</strong>
+                <span>ระบบกลาง</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="landing-visual" aria-hidden="true">
+            <img src="/landing-food-hero.png" alt="" />
+            <div className="floating-order floating-order-top">
+              <span>พร้อมรับ</span>
+              <strong>12 นาที</strong>
+            </div>
+            <div className="floating-order floating-order-bottom">
+              <span>ออเดอร์วันนี้</span>
+              <strong>128 รายการ</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="container landing-section">
+        <div className="landing-section-heading">
+          <span>ทำอะไรได้บ้าง</span>
+          <h2>ทุกขั้นตอนของการสั่งอาหารอยู่ในหน้าเดียว</h2>
+        </div>
+
+        <div className="feature-grid">
+          <article className="feature-card">
+            <div className="feature-icon">01</div>
+            <h3>เลือกเมนูได้ไว</h3>
+            <p>ค้นหาร้านและดูรายการอาหารได้สะดวก เหมาะกับช่วงพักกลางวันที่เวลาจำกัด</p>
+          </article>
+          <article className="feature-card">
+            <div className="feature-icon">02</div>
+            <h3>สั่งล่วงหน้า ลดเวลารอ</h3>
+            <p>เพิ่มเมนูลงตะกร้า ยืนยันออเดอร์ แล้วติดตามสถานะได้แบบต่อเนื่อง</p>
+          </article>
+          <article className="feature-card">
+            <div className="feature-icon">03</div>
+            <h3>ร้านค้าจัดการง่าย</h3>
+            <p>ร้านค้าดูออเดอร์ ปรับสถานะ และจัดการเมนูของตัวเองได้จากระบบเดียว</p>
+          </article>
+        </div>
+      </section>
+
+      <section className="landing-band">
+        <div className="container audience-grid">
+          <div>
+            <span className="landing-kicker">สำหรับทุกคนในระบบ</span>
+            <h2>ออกแบบมาเพื่อการใช้งานจริงในมหาวิทยาลัย</h2>
+            <p>
+              ระบบช่วยให้ลูกค้าสั่งอาหารได้เป็นระเบียบ ร้านค้ารับออเดอร์ได้ชัดเจน
+              และผู้ดูแลระบบตรวจสอบผู้ใช้ การชำระเงิน และข้อร้องเรียนได้ง่ายขึ้น
+            </p>
+          </div>
+          <div className="audience-list">
+            <a href="#/login">ลูกค้าเข้าสู่ระบบ</a>
+            <a href="#/vendor/login">ร้านค้าเข้าสู่ระบบ</a>
+            <a href="#/admin/login">ผู้ดูแลระบบ</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
   const isCustomer = authed && role === "customer";
   const isVendor = authed && (role === "vendor" || role === "seller");
   const isAdmin = authed && role === "admin";
@@ -124,7 +221,7 @@ export default function App() {
       <main className="flex-grow-1">
         <Routes>
           {/* ===== หน้าแรก ===== */}
-          <Route path="/" element={<Landing />} />
+          <Route path="/" element={<LandingExperience />} />
 
           {/* ===== แอดมิน ===== */}
           <Route
